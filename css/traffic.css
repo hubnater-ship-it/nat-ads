@@ -1,9 +1,0 @@
-@import url("index.css");
-.page { max-width: 1120px; min-height: 70vh; margin-inline: auto; padding: 64px 0; }
-.page-heading h1 { margin: 10px 0; }
-.stats { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
-.wide { margin-inline: auto; }
-.bar-list { display: grid; gap: 10px; }
-.bar-list div { display: flex; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .stats { grid-template-columns: 1fr; } }
