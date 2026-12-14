@@ -1,7 +1,0 @@
-@import url("index.css");
-.page { max-width: 1120px; min-height: 70vh; margin-inline: auto; padding: 64px 0; }
-.page-heading { margin-bottom: 28px; }
-.page-heading h1 { margin: 10px 0; font-size: clamp(32px, 6vw, 52px); }
-.page-heading p:not(.eyebrow) { color: var(--muted); }
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.wide { max-width: 1120px; margin: 16px auto 0; }
