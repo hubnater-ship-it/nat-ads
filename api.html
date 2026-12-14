@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer API — NaterPay by Nater Grace Code</title>
+  <meta name="description" content="NaterPay is a self-custodial crypto and card payment gateway. Create payments programmatically, redirect customers to a hosted checkout, and poll our REST API in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/api.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="https://naterpay-yrf7.onrender.com" class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="6" width="24" height="20" rx="5" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+            <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22.5" cy="10.5" r="2" fill="#009E60"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NATER <span>PAY</span></span>
+          <span class="brand-sub" data-i18n="brandSub">by Nater Grace Code</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="https://naterpay-yrf7.onrender.com" data-i18n="navHome">Gateway</a>
+        <a href="#payment-links" data-i18n="navLinks">Payment Links</a>
+        <a href="#status-values" data-i18n="navStatus">Status &amp; Nodes</a>
+        <a href="#getting-started" class="active" data-i18n="navDocs">Developer API</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="desktop-actions">
+        <div class="lang-wrapper">
+          <button type="button" class="lang-pill-btn" onclick="toggleLangMenu('desktopLangDropdown')" aria-label="Select language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="activeLangCode">EN</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="lang-dropdown" id="desktopLangDropdown">
+            <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')"><span>English</span><span>EN</span></button>
+            <button type="button" data-lang="FR" onclick="setLanguage('FR')"><span>Français</span><span>FR</span></button>
+            <button type="button" data-lang="YO" onclick="setLanguage('YO')"><span>Yorùbá</span><span>YO</span></button>
+            <button type="button" data-lang="IG" onclick="setLanguage('IG')"><span>Igbo</span><span>IG</span></button>
+            <button type="button" data-lang="HA" onclick="setLanguage('HA')"><span>Hausa</span><span>HA</span></button>
+          </div>
+        </div>
+        <a href="https://naterpay-yrf7.onrender.com" class="btn btn-ghost" data-i18n="navLogin">Log in</a>
+        <a href="https://naterpay-yrf7.onrender.com" class="btn btn-primary" data-i18n="navSignup">Create account</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="mobile-controls">
+        <div class="lang-wrapper">
+          <button type="button" class="lang-pill-btn" onclick="toggleLangMenu('mobileLangDropdown')" aria-label="Change language">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="activeLangCode">EN</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="lang-dropdown" id="mobileLangDropdown">
+            <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')"><span>English</span><span>EN</span></button>
+            <button type="button" data-lang="FR" onclick="setLanguage('FR')"><span>Français</span><span>FR</span></button>
+            <button type="button" data-lang="YO" onclick="setLanguage('YO')"><span>Yorùbá</span><span>YO</span></button>
+            <button type="button" data-lang="IG" onclick="setLanguage('IG')"><span>Igbo</span><span>IG</span></button>
+            <button type="button" data-lang="HA" onclick="setLanguage('HA')"><span>Hausa</span><span>HA</span></button>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="hamburgerIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="closeMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= FLOATING MOBILE SIDEBAR ================= -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop">
+    <div class="mobile-menu-card" role="dialog" aria-label="Mobile menu">
+      <div class="mobile-menu-head">
+        <span class="mobile-menu-label" data-i18n="menuLabel">MENU</span>
+        <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="Close menu">✕</button>
+      </div>
+      <div class="mobile-menu-list">
+        <a href="https://naterpay-yrf7.onrender.com" class="mobile-menu-item">
+          <span data-i18n="navHome">Gateway</span>
+          <span class="chevron">›</span>
+        </a>
+        <a href="#payment-links" class="mobile-menu-item" onclick="closeMobileMenu()">
+          <span data-i18n="navLinks">Payment Links</span>
+          <span class="chevron">›</span>
+        </a>
+        <a href="#status-values" class="mobile-menu-item" onclick="closeMobileMenu()">
+          <span data-i18n="navStatus">Status &amp; Nodes</span>
+          <span class="chevron">›</span>
+        </a>
+        <a href="#getting-started" class="mobile-menu-item active" onclick="closeMobileMenu()">
+          <span data-i18n="navDocs">Developer API</span>
+          <span class="chevron">›</span>
+        </a>
+      </div>
+      <div class="mobile-menu-actions">
+        <a href="https://naterpay-yrf7.onrender.com" class="btn btn-ghost" data-i18n="navLogin">Log in</a>
+        <a href="https://naterpay-yrf7.onrender.com" class="btn btn-primary" data-i18n="navSignup">Create account</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="api-hero">
+      <div class="container">
+        <div class="top-badges">
+          <a href="https://naterpay-yrf7.onrender.com" class="breadcrumb-pill">Home / Developers</a>
+          <span class="version-pill">REST API v1 • HTTPS JSON</span>
+        </div>
+
+        <h1 data-i18n-html="heroTitle">Developer <span class="accent">API</span></h1>
+        <p class="api-hero-sub" data-i18n="heroSub">
+          NaterPay is a self-custodial payment gateway. Create payments programmatically, redirect customers to a hosted checkout and check payment status in real time by polling our REST API.
+        </p>
+
+        <div class="toc-bar" aria-label="API sections">
+          <a href="#getting-started" class="toc-pill">Getting Started</a>
+          <a href="#auth" class="toc-pill">Base URL &amp; Auth</a>
+          <a href="#create-payment" class="toc-pill">Create Payment</a>
+          <a href="#retrieve-payment" class="toc-pill">Retrieve Payment</a>
+          <a href="#subscriptions" class="toc-pill">Subscriptions</a>
+          <a href="#status-values" class="toc-pill">Status &amp; Code</a>
+          <a href="#payment-links" class="toc-pill">Payment Links</a>
+          <a href="#errors" class="toc-pill">Errors &amp; Rate Limits</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= API DOCUMENTATION STACK ================= -->
+    <section class="docs-body">
+      <div class="container">
+        <div class="docs-stack">
+
+          <!-- 1. GETTING STARTED -->
+          <article class="doc-card" id="getting-started">
+            <div class="doc-card-header">
+              <h2 data-i18n="secStart">Getting started</h2>
+            </div>
+            <p>
+              Create an account and generate an API key in your dashboard. Keep it secret — it is shown only once. Authenticate every request with an <span class="inline-code">Authorization</span> header.
+            </p>
+            <div class="steps-grid">
+              <div class="step-box">
+                <span class="step-num">1</span>
+                <span class="step-text">Create a free NaterPay account.</span>
+              </div>
+              <div class="step-box">
+                <span class="step-num">2</span>
+                <span class="step-text">Open the <strong>dashboard → API keys</strong> and create a live key.</span>
+              </div>
+              <div class="step-box">
+                <span class="step-num">3</span>
+                <span class="step-text">Store the key server-side. Never expose it in front-end code.</span>
+              </div>
+              <div class="step-box">
+                <span class="step-num">4</span>
+                <span class="step-text">Send it as a Bearer token on every API call.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. BASE URL & AUTHENTICATION -->
+          <article class="doc-card" id="auth">
+            <div class="doc-card-header">
+              <h2>Base URL &amp; Authentication</h2>
+            </div>
+
+            <h3>Base URL</h3>
+            <p>All requests are HTTPS JSON. The API is versioned under <span class="inline-code">/api/v1</span>.</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>REST Base Endpoint</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>https://naterpay-yrf7.onrender.com/api/v1</code></pre>
+            </div>
+
+            <h3>Authentication</h3>
+            <p>
+              Send your secret API key in the <span class="inline-code">Authorization</span> header. Keys start with <span class="inline-code">np_sk_</span>. Your calls are tied to your account and are rate-limited per IP.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>HTTP Header</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>Authorization: Bearer np_sk_live_...</code></pre>
+            </div>
+          </article>
+
+          <!-- 3. CREATE A PAYMENT -->
+          <article class="doc-card" id="create-payment">
+            <div class="doc-card-header">
+              <h2>Create a payment</h2>
+              <span class="http-method method-post">POST /api/v1/payments</span>
+            </div>
+            <p>
+              <span class="inline-code">POST /api/v1/payments</span> creates a payment and returns a hosted <span class="inline-code">checkout_url</span>. Your customer pays there; crypto deposits go to a unique address watched by our dedicated nodes, and card / instant bank payments run in the background.
+            </p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <span>cURL — Create Payment</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>curl -X POST https://naterpay-yrf7.onrender.com/api/v1/payments \
+  -H "Authorization: Bearer np_sk_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": 49.99,
+    "currency": "usd",
+    "method": ["btc","ltc","eth","usdt","usdc","zero"],
+    "description": "Order #1234",
+    "success_url": "https://yoursite.com/thanks",
+    "cancel_url": "https://yoursite.com/checkout",
+    "metadata": { "order_id": "1234" }
+  }'</code></pre>
+            </div>
+
+            <ul class="doc-list">
+              <li><span class="inline-code">amount</span> — Amount to charge, in the currency unit (e.g. <span class="inline-code">49.99</span>).</li>
+              <li><span class="inline-code">currency</span> — <span class="inline-code">usd</span>, <span class="inline-code">eur</span>, or <span class="inline-code">ngn</span>. Defaults to <span class="inline-code">usd</span>.</li>
+              <li><span class="inline-code">method</span> — Method or array of methods to accept (<span class="inline-code">["btc","ltc","eth","usdt","usdc","zero"]</span>), or <span class="inline-code">"auto"</span>, or omit it to accept all methods. Defaults to <span class="inline-code">auto</span>.</li>
+              <li><span class="inline-code">description</span> — Short text shown on the checkout. Max 300 characters.</li>
+              <li><span class="inline-code">success_url</span> — URL to redirect the customer to after a successful payment.</li>
+              <li><span class="inline-code">cancel_url</span> — URL to redirect the customer to if they cancel.</li>
+              <li><span class="inline-code">metadata</span> — Optional custom JSON you want echoed back in responses.</li>
+            </ul>
+
+            <p>The response includes the payment <span class="inline-code">id</span>, <span class="inline-code">status</span> and a <span class="inline-code">checkout_url</span> you redirect your customer to.</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>JSON Response (200 OK)</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>{
+  "id": "pay_9f2k1...",
+  "object": "payment",
+  "status": "pending",
+  "method": "auto",
+  "title": "Order #1234",
+  "amount": { "cents": 4999, "currency": "usd" },
+  "crypto": {
+    "asset": "btc",
+    "amount": "0.00074",
+    "address": "bc1q...",
+    "received": "0",
+    "confirmations": 0
+  },
+  "transaction_ids": [],
+  "metadata": { "order_id": "1234" },
+  "checkout_url": "https://naterpay-yrf7.onrender.com/pay/pay_9f2k1...",
+  "created_at": "2026-11-26T12:00:00.000Z",
+  "expires_at": "2026-11-26T12:15:00.000Z",
+  "paid_at": null
+}</code></pre>
+            </div>
+
+            <div class="callout-info">
+              <strong>Save the payment id:</strong> Store the returned <span class="inline-code">id</span> (publicId, e.g. <span class="inline-code">pay_9f2k1...</span>) in your own database together with your order. You need it later to check this payment's status with <span class="inline-code">GET /api/v1/payments/:id</span> — there is no way to look it up by order without it.
+            </div>
+          </article>
+
+          <!-- 4. RETRIEVE A PAYMENT -->
+          <article class="doc-card" id="retrieve-payment">
+            <div class="doc-card-header">
+              <h2>Retrieve a payment</h2>
+              <span class="http-method method-get">GET /api/v1/payments/:id</span>
+            </div>
+            <p>
+              <span class="inline-code">GET /api/v1/payments/:id</span> returns the current status of a payment. Poll this endpoint to track a payment until it reaches a terminal state.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>cURL — Retrieve Payment</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>curl -X GET https://naterpay-yrf7.onrender.com/api/v1/payments/pay_9f2k1... \
+  -H "Authorization: Bearer np_sk_live_..."</code></pre>
+            </div>
+          </article>
+
+          <!-- 5. SUBSCRIPTIONS & RECURRING -->
+          <article class="doc-card" id="subscriptions">
+            <div class="doc-card-header">
+              <h2>Subscriptions &amp; recurring</h2>
+              <span class="http-method method-post">POST /api/v1/subscriptions</span>
+            </div>
+            <p>
+              <span class="inline-code">POST /api/v1/subscriptions</span> starts a recurring subscription with a one-time card charge. The returned <span class="inline-code">checkout_url</span> is where the customer enters their card once; every following period is charged automatically to the saved card.
+            </p>
+            <p><span class="inline-code">GET /api/v1/subscriptions</span> lists your active subscriptions.</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>cURL — Create Subscription</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>curl -X POST https://naterpay-yrf7.onrender.com/api/v1/subscriptions \
+  -H "Authorization: Bearer np_sk_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"amount": 49.99, "currency": "usd", "method": ["btc","ltc","eth","usdt","usdc","zero"]}'</code></pre>
+            </div>
+          </article>
+
+          <!-- 6. READ PAYMENT STATUS & MULTI-LANGUAGE SDK EXAMPLES -->
+          <article class="doc-card" id="status-values">
+            <div class="doc-card-header">
+              <h2>Read payment status</h2>
+              <span class="http-method method-get">Polling REST API</span>
+            </div>
+            <p>
+              <span class="inline-code">GET /api/v1/payments/:id</span> is the way to read a payment's current status. There are no webhooks — check this endpoint yourself whenever and however you like: on demand, on a timer, from a cron job, inside a background worker, or triggered by any event in your app. When the status is <span class="inline-code">"paid"</span>, fulfill the order. Stop once the payment reaches a terminal state (<span class="inline-code">paid</span>, <span class="inline-code">expired</span> or <span class="inline-code">failed</span>).
+            </p>
+
+            <h3>Status values</h3>
+            <div class="status-list">
+              <div class="status-row">
+                <span class="status-badge st-pending">pending</span>
+                <span>The customer is still paying or the crypto transaction is not confirmed yet.</span>
+              </div>
+              <div class="status-row">
+                <span class="status-badge st-paid">paid</span>
+                <span>Fully confirmed on-chain / captured. Fulfill the order now.</span>
+              </div>
+              <div class="status-row">
+                <span class="status-badge st-under">underpaid</span>
+                <span>The customer sent less than the required crypto amount.</span>
+              </div>
+              <div class="status-row">
+                <span class="status-badge st-expired">expired</span>
+                <span>The payment expired without being paid.</span>
+              </div>
+              <div class="status-row">
+                <span class="status-badge st-failed">failed</span>
+                <span>The payment failed (e.g. expired while underpaid).</span>
+              </div>
+            </div>
+
+            <h3>Reading status in code</h3>
+            <p>
+              These examples show the full flow in different languages: create a payment, save the returned <span class="inline-code">id</span> in your own backend, then check status whenever you want. Below is a fulfilled (<span class="inline-code">"paid"</span>) payment so you can see the fields to read.
+            </p>
+
+            <!-- Interactive Language Switcher Tabs -->
+            <div class="code-tabs" role="tablist" aria-label="Code examples by language">
+              <button type="button" class="code-tab-btn active" onclick="switchCodeTab('nodejs', this)">Node.js</button>
+              <button type="button" class="code-tab-btn" onclick="switchCodeTab('php', this)">PHP</button>
+              <button type="button" class="code-tab-btn" onclick="switchCodeTab('python', this)">Python</button>
+              <button type="button" class="code-tab-btn" onclick="switchCodeTab('nextjs', this)">Next.js</button>
+            </div>
+
+            <!-- Node.js Pane -->
+            <div class="code-pane active" id="pane-nodejs">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>Node.js — Create &amp; Poll Payment</span>
+                  <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>const API_KEY = process.env.NATERPAY_API_KEY; // np_sk_...
+const BASE = 'https://naterpay-yrf7.onrender.com/api/v1';
+
+async function api(path, options = {}) {
+  const res = await fetch(BASE + path, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${API_KEY}`,
+      ...options.headers,
+    },
+  });
+  return res.json();
+}
+
+// 1. CREATE a payment, then SAVE the returned id to your own DB
+async function createPayment(order) {
+  const payment = await api('/payments', {
+    method: 'POST',
+    body: JSON.stringify({
+      amount: 49.99,
+      currency: 'usd',
+      method: ['btc', 'ltc', 'eth', 'usdt'],
+      description: `Order #${order.id}`,
+      success_url: 'https://yoursite.com/thanks',
+      cancel_url: 'https://yoursite.com/checkout',
+      metadata: { order_id: order.id },
+    }),
+  });
+  // SAVE this id — you need it later to check status
+  await saveOrder({ id: order.id, naterpayId: payment.id });
+  return payment; // payment.checkout_url -> redirect the customer here
+}
+
+// 2. CHECK status at any time using the id you saved
+async function checkStatus(naterpayId) {
+  const payment = await api(`/payments/${naterpayId}`);
+  if (payment.status === 'paid') {
+    await fulfillOrder(payment.metadata.order_id);
+  }
+  return payment.status;
+}
+
+// Example: poll on your own schedule
+const payment = await createPayment({ id: 1234 });
+await saveOrder({ id: 1234, naterpayId: payment.id });
+setInterval(() => checkStatus(payment.id), 30_000);</code></pre>
+              </div>
+            </div>
+
+            <!-- PHP Pane -->
+            <div class="code-pane" id="pane-php">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>PHP — Create &amp; Poll Payment</span>
+                  <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;?php
+$apiKey = getenv('NATERPAY_API_KEY'); // np_sk_...
+$base = 'https://naterpay-yrf7.onrender.com/api/v1';
+
+function naterpayRequest($method, $path, $data = null) {
+    global $apiKey, $base;
+    $ch = curl_init($base . $path);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . $apiKey,
+    ]);
+    if ($data !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+    }
+    $response = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($response, true);
+}
+
+// 1. Create payment &amp; save $payment['id'] in your database
+$payment = naterpayRequest('POST', '/payments', [
+    'amount' =&gt; 49.99,
+    'currency' =&gt; 'usd',
+    'method' =&gt; ['btc', 'ltc', 'eth', 'usdt'],
+    'description' =&gt; 'Order #1234',
+    'success_url' =&gt; 'https://yoursite.com/thanks',
+    'cancel_url' =&gt; 'https://yoursite.com/checkout',
+    'metadata' =&gt; ['order_id' =&gt; '1234'],
+]);
+
+// 2. Check payment status later
+$statusObj = naterpayRequest('GET', '/payments/' . $payment['id']);
+if ($statusObj['status'] === 'paid') {
+    // Fulfill order in your DB
+}</code></pre>
+              </div>
+            </div>
+
+            <!-- Python Pane -->
+            <div class="code-pane" id="pane-python">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>Python — Create &amp; Poll Payment</span>
+                  <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>import os, time, requests
+
+API_KEY = os.environ["NATERPAY_API_KEY"]  # np_sk_...
+BASE = "https://naterpay-yrf7.onrender.com/api/v1"
+HEADERS = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
+
+# 1. Create a payment &amp; save payment["id"] in your database
+res = requests.post(f"{BASE}/payments", headers=HEADERS, json={
+    "amount": 49.99,
+    "currency": "usd",
+    "method": ["btc", "ltc", "eth", "usdt"],
+    "description": "Order #1234",
+    "success_url": "https://yoursite.com/thanks",
+    "cancel_url": "https://yoursite.com/checkout",
+    "metadata": {"order_id": "1234"},
+})
+payment = res.json()
+print("Checkout URL:", payment["checkout_url"])
+
+# 2. Poll until terminal state
+while True:
+    check = requests.get(f"{BASE}/payments/{payment['id']}", headers=HEADERS).json()
+    if check["status"] in ("paid", "expired", "failed"):
+        if check["status"] == "paid":
+            print("Fulfilling order:", check["metadata"]["order_id"])
+        break
+    time.sleep(30)</code></pre>
+              </div>
+            </div>
+
+            <!-- Next.js Pane -->
+            <div class="code-pane" id="pane-nextjs">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>Next.js App Router — Route Handler</span>
+                  <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>// app/api/checkout/route.js
+import { NextResponse } from 'next/server';
+
+const BASE = 'https://naterpay-yrf7.onrender.com/api/v1';
+
+export async function POST(req) {
+  const { orderId, amount } = await req.json();
+
+  const res = await fetch(`${BASE}/payments`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${process.env.NATERPAY_API_KEY}`,
+    },
+    body: JSON.stringify({
+      amount,
+      currency: 'usd',
+      description: `Order #${orderId}`,
+      success_url: 'https://yoursite.com/thanks',
+      cancel_url: 'https://yoursite.com/checkout',
+      metadata: { order_id: orderId },
+    }),
+  });
+
+  const payment = await res.json();
+  // Save payment.id alongside orderId in your DB before returning
+  return NextResponse.json({ checkoutUrl: payment.checkout_url, paymentId: payment.id });
+}</code></pre>
+              </div>
+            </div>
+
+            <p><strong>Sample fulfilled (<span class="inline-code">"paid"</span>) payment payload:</strong></p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>JSON Payload — Paid State</span>
+                <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>{
+  "id": "pay_9f2k1...",
+  "object": "payment",
+  "status": "paid",
+  "method": "auto",
+  "title": "Order #1234",
+  "amount": { "cents": 4999, "currency": "usd" },
+  "crypto": {
+    "asset": "btc",
+    "amount": "0.00074",
+    "address": "bc1q...",
+    "received": "0.00074",
+    "confirmations": 6
+  },
+  "transaction_ids": ["tx_79f2..."],
+  "metadata": { "order_id": "1234" },
+  "created_at": "2026-11-26T12:00:00.000Z",
+  "expires_at": "2026-11-26T12:15:00.000Z",
+  "paid_at": "2026-11-26T12:04:30.000Z"
+}</code></pre>
+            </div>
+          </article>
+
+          <!-- 7. PAYMENT LINKS -->
+          <article class="doc-card" id="payment-links">
+            <div class="doc-card-header">
+              <h2>Payment links</h2>
+              <span class="http-method method-post">No-Code Checkout</span>
+            </div>
+            <p class="no-margin-bottom">
+              No code required. Create a payment link in the dashboard (<span class="inline-code">/l/:slug</span>) and share it, or embed it on your site. Crypto payments confirm automatically; card and instant bank transfers process immediately.
+            </p>
+          </article>
+
+          <!-- 8. ERRORS & RATE LIMITS -->
+          <article class="doc-card" id="errors">
+            <div class="doc-card-header">
+              <h2>Errors &amp; rate limits</h2>
+              <span class="http-method method-get">120 req / min</span>
+            </div>
+            <p>
+              Errors are returned as JSON <span class="inline-code">{"error": "message"}</span> with the appropriate HTTP status code. Requests are rate-limited per IP (<strong>120 per minute</strong>). On <span class="inline-code">429</span>, back off and retry.
+            </p>
+            <ul class="doc-list no-margin-bottom">
+              <li><strong>401</strong> — missing or invalid API key</li>
+              <li><strong>429</strong> — rate limit exceeded</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= START ACCEPTING PAYMENTS CTA ================= -->
+    <section class="cta-section-wrap">
+      <div class="container">
+        <div class="final-cta">
+          <span class="cta-kicker" data-i18n="ctaKicker">Crypto &amp; Instant Payment Gateway</span>
+          <h2 data-i18n="ctaTitle">Start accepting payments</h2>
+          <p data-i18n="ctaDesc">
+            Auto-confirmed crypto &amp; card payments for merchants who hate waiting. Flat 2% fee and fast payouts.
+          </p>
+          <div class="cta-btn-row">
+            <a href="https://naterpay-yrf7.onrender.com" class="btn btn-primary btn-lg" data-i18n="ctaBtn1">Create account</a>
+            <a href="https://naterpay-yrf7.onrender.com" class="btn btn-ghost btn-lg" data-i18n="ctaBtn2">Log in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="https://naterpay-yrf7.onrender.com" class="brand">
+            <div class="brand-emblem">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="6" width="24" height="20" rx="5" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+                <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22.5" cy="10.5" r="2" fill="#009E60"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">NATER <span>PAY</span></span>
+              <span class="brand-sub" data-i18n="brandSub">by Nater Grace Code</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc" data-i18n="footerDesc">
+            Auto-confirmed crypto &amp; card payments for merchants who hate waiting. Flat 2% fee, fast balance payouts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="https://naterpay-yrf7.onrender.com">Crypto payment gateway</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com">Accept Bitcoin payments</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com">Accept Litecoin payments</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com">Accept ZERO payments</a></li>
+            <li><a href="#subscriptions">Subscriptions &amp; recurring billing</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com">Airtime, Data &amp; Utility Bills</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#payment-links">Payment links</a></li>
+            <li><a href="#getting-started">Developer API</a></li>
+            <li><a href="#status-values">Live node status</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com">Fees &amp; payouts</a></li>
+            <li><a href="index.html">NAT ADS Network</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="https://naterpay-yrf7.onrender.com">Create account</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com">Log in</a></li>
+            <li><a href="#getting-started">Documentation</a></li>
+            <li><a href="mailto:hello@natergracecode.com">hello@natergracecode.com</a></li>
+            <li>LEARN • SOLVE • GROW</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-methods">
+        BTC · LTC · ZERO · ETH · USDT · USDC · Visa · Mastercard · Bank Transfer
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NaterPay — all rights reserved.</span>
+        <div class="footer-langs">
+          <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')">English</button>
+          <button type="button" data-lang="FR" onclick="setLanguage('FR')">Français</button>
+          <button type="button" data-lang="YO" onclick="setLanguage('YO')">Yorùbá</button>
+          <button type="button" data-lang="IG" onclick="setLanguage('IG')">Igbo</button>
+          <button type="button" data-lang="HA" onclick="setLanguage('HA')">Hausa</button>
+        </div>
+        <span data-i18n="ftEngineered">Engineered in Nigeria • A service by Nater Grace Code</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+</body>
+</html>

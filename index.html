@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAT ADS — Self-Serve Global &amp; African Ad Network</title>
+  <meta name="description" content="NAT ADS is a self-serve ad network built by Nater Grace Code in Nigeria for Africa and the world. Monetize your website with display banners, video, interstitial and rewarded ads — powered by NaterPay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+  <!-- ================= LOCKED HEADER / NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5L27.5 9V23L16 29.5L4.5 23V9L16 2.5Z" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+            <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="11" cy="11" r="2.2" fill="#009E60"/>
+            <circle cx="21" cy="21" r="2.2" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NAT <span>ADS</span></span>
+          <span class="brand-sub" data-i18n="brandSub">by Nater Grace Code</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="faq.html" data-i18n="navFaq">FAQ</a>
+        <a href="docs.html" data-i18n="navDocs">Docs</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="desktop-actions">
+        <div class="lang-wrapper">
+          <button type="button" class="lang-pill-btn" onclick="toggleLangMenu('desktopLangDropdown')" aria-label="Select language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="activeLangCode">EN</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="lang-dropdown" id="desktopLangDropdown">
+            <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')"><span>English</span><span>EN</span></button>
+            <button type="button" data-lang="FR" onclick="setLanguage('FR')"><span>Français</span><span>FR</span></button>
+            <button type="button" data-lang="YO" onclick="setLanguage('YO')"><span>Yorùbá</span><span>YO</span></button>
+            <button type="button" data-lang="IG" onclick="setLanguage('IG')"><span>Igbo</span><span>IG</span></button>
+            <button type="button" data-lang="HA" onclick="setLanguage('HA')"><span>Hausa</span><span>HA</span></button>
+          </div>
+        </div>
+        <a href="login.html" class="btn btn-ghost" data-i18n="navLogin">Login</a>
+        <a href="signup.html" class="btn btn-primary" data-i18n="navSignup">Sign Up</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="mobile-controls">
+        <div class="lang-wrapper">
+          <button type="button" class="lang-pill-btn" id="mobileLangBtn" onclick="toggleLangMenu('mobileLangDropdown')" aria-label="Change language">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="activeLangCode">EN</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="lang-dropdown" id="mobileLangDropdown">
+            <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')"><span>English</span><span>EN</span></button>
+            <button type="button" data-lang="FR" onclick="setLanguage('FR')"><span>Français</span><span>FR</span></button>
+            <button type="button" data-lang="YO" onclick="setLanguage('YO')"><span>Yorùbá</span><span>YO</span></button>
+            <button type="button" data-lang="IG" onclick="setLanguage('IG')"><span>Igbo</span><span>IG</span></button>
+            <button type="button" data-lang="HA" onclick="setLanguage('HA')"><span>Hausa</span><span>HA</span></button>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="hamburgerIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="closeMenuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= FLOATING MOBILE SIDEBAR ================= -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop">
+    <div class="mobile-menu-card" role="dialog" aria-label="Mobile menu">
+      <div class="mobile-menu-head">
+        <span class="mobile-menu-label" data-i18n="menuLabel">MENU</span>
+        <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="Close menu">✕</button>
+      </div>
+      <div class="mobile-menu-list">
+        <a href="about.html" class="mobile-menu-item">
+          <span data-i18n="navAbout">About</span>
+          <span class="chevron">›</span>
+        </a>
+        <a href="faq.html" class="mobile-menu-item">
+          <span data-i18n="navFaq">FAQ</span>
+          <span class="chevron">›</span>
+        </a>
+        <a href="docs.html" class="mobile-menu-item">
+          <span data-i18n="navDocs">Docs</span>
+          <span class="chevron">›</span>
+        </a>
+      </div>
+      <div class="mobile-menu-actions">
+        <a href="login.html" class="btn btn-ghost" data-i18n="navLogin">Login</a>
+        <a href="signup.html" class="btn btn-primary" data-i18n="navSignup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="ng-mini-crest" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="4" width="6" height="16" rx="1.5" fill="#009E60"/>
+                <rect x="9" y="4" width="6" height="16" rx="1" fill="#FFFFFF"/>
+                <rect x="16" y="4" width="6" height="16" rx="1.5" fill="#009E60"/>
+              </svg>
+            </span>
+            <span data-i18n="heroEyebrow">A service of Nater Grace Code • Nigeria &amp; Global</span>
+          </div>
+
+          <h1 data-i18n-html="heroTitle">Monetize your website <span class="accent">with precision</span></h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Join thousands of publishers and advertisers across Africa and worldwide on the ad network built by Nater Grace Code. Maximize USD revenue with targeted ads, real-time analytics and instant local &amp; global payouts — powered by NaterPay.
+          </p>
+          <div class="hero-cta-group">
+            <a href="signup.html" class="btn btn-primary btn-lg" data-i18n="heroCtaPrimary">Get Started Free →</a>
+            <a href="about.html#traffic" class="btn btn-ghost btn-lg" data-i18n="heroCtaSecondary">View live traffic</a>
+          </div>
+        </div>
+
+        <!-- Live Ad Performance Widget -->
+        <aside class="live-card" aria-label="Live ad performance">
+          <div class="live-card-header">
+            <span class="live-card-title" data-i18n="liveTitle">Live ad performance</span>
+            <span class="status-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="liveStatus">Serving</span>
+            </span>
+          </div>
+
+          <div class="impressions-box">
+            <div class="impressions-label" data-i18n="liveImpLabel">Impressions served</div>
+            <div class="impressions-value" id="liveImpressions">263,213</div>
+            <div class="impressions-sub" data-i18n="liveImpSub">Last 30 days, across 163 countries</div>
+          </div>
+
+          <div class="formats-row">
+            <div class="formats-row-label" data-i18n="liveFormatsLabel">Ad formats</div>
+            <div class="pill-list">
+              <span class="tag-pill" data-i18n="pillBanner">Banner</span>
+              <span class="tag-pill" data-i18n="pillInterstitial">Interstitial</span>
+              <span class="tag-pill" data-i18n="pillRewarded">Rewarded</span>
+              <span class="tag-pill" data-i18n="pillNative">Native</span>
+            </div>
+          </div>
+
+          <div class="mini-stats-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-val">0.1%</div>
+              <div class="mini-stat-lbl" data-i18n="statCtr">Avg. CTR</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">$0.30</div>
+              <div class="mini-stat-lbl" data-i18n="statEcpm">Publisher eCPM</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">80%</div>
+              <div class="mini-stat-lbl" data-i18n="statView">View threshold</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= INTRO PARAGRAPH & STRICT 2x2 METRICS STRIP ================= -->
+    <section class="intro-strip">
+      <div class="container">
+        <p class="intro-summary" data-i18n="introSummary">
+          NAT ADS is a self-serve ad network built in Nigeria for African and global publishers and advertisers: monetize your website with display banners, video, interstitial and rewarded ad formats, or launch geo-targeted campaigns billed transparently in USD ($). Every impression is fraud-screened in real time, and NaterPay settles your funds in seconds via Nigerian Bank Transfer, Mobile Money, or Crypto.
+        </p>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-val">1000+</div>
+            <div class="trust-lbl" data-i18n="trustVisitors">Daily visitors</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-val">50+</div>
+            <div class="trust-lbl" data-i18n="trustCountries">Countries</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-val">99.9%</div>
+            <div class="trust-lbl" data-i18n="trustUptime">Uptime</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-val" data-i18n="trustRealtimeVal">Real-Time</div>
+            <div class="trust-lbl" data-i18n="trustRealtimeLbl">Traffic stats</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT NAT ADS DOES (3 CARDS WITH SINGLE-LINE FOOTER) ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="whatTitle">What NAT ADS does</h2>
+          <p data-i18n="whatSub">Affordable, high-quality advertising for African &amp; international publishers, advertisers and creators — one platform from concept to payout.</p>
+        </div>
+
+        <div class="three-grid">
+          <!-- Card 1: Publishers -->
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="pubTitle">For Publishers</h3>
+              <p data-i18n="pubDesc">Monetize your website with our easy ad-serving platform. Earn in USD ($) with competitive CPM rates, real-time analytics and instant payouts via Nigerian Bank Transfer (NGN), Mobile Money or USDT.</p>
+              <div class="pill-list">
+                <span class="tag-pill" data-i18n="pillBanner">Banner</span>
+                <span class="tag-pill" data-i18n="pillSkyscraper">Skyscraper</span>
+                <span class="tag-pill" data-i18n="pillRectangle">Rectangle</span>
+                <span class="tag-pill" data-i18n="pillNative">Native</span>
+                <span class="tag-pill" data-i18n="pillInterstitial">Interstitial</span>
+                <span class="tag-pill" data-i18n="pillVideo">Video</span>
+              </div>
+            </div>
+            <div class="role-footer">
+              <span class="role-meta" data-i18n="pubMeta">Revenue share</span>
+              <a href="signup.html" class="role-link" data-i18n="pubLink">Start earning →</a>
+            </div>
+          </div>
+
+          <!-- Card 2: Advertisers -->
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <h3 data-i18n="advTitle">For Advertisers</h3>
+              <p data-i18n="advDesc">Reach audiences across Nigeria, Africa, Europe, and North America with country &amp; niche targeting. Launch display campaigns, set daily USD budgets, and track conversions live.</p>
+              <div class="pill-list">
+                <span class="tag-pill" data-i18n="pillGeo">Geo-targeting</span>
+                <span class="tag-pill" data-i18n="pillCustom">Custom ads</span>
+                <span class="tag-pill" data-i18n="pillUsd">USD Budgets</span>
+                <span class="tag-pill" data-i18n="pillAnalytics">Analytics</span>
+              </div>
+            </div>
+            <div class="role-footer">
+              <span class="role-meta" data-i18n="advMeta">From $10 deposit</span>
+              <a href="signup.html" class="role-link" data-i18n="advLink">Launch a campaign →</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Instant Deposits -->
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="depTitle">Instant Deposits</h3>
+              <p data-i18n="depDesc">Fund your USD ad balance in seconds with NaterPay — Nigerian Bank Transfer (NGN), Paystack, MTN MoMo, M-Pesa, USDT, USDC, Bitcoin, or Visa/Mastercard.</p>
+              <div class="pill-list">
+                <span class="tag-pill" data-i18n="pillNgn">NGN Transfer</span>
+                <span class="tag-pill">MoMo / M-Pesa</span>
+                <span class="tag-pill">USDT / BTC</span>
+                <span class="tag-pill" data-i18n="pillCards">Cards</span>
+              </div>
+            </div>
+            <div class="role-footer">
+              <span class="role-meta" data-i18n="depMeta">2% flat fee</span>
+              <a href="naterpay-docs.html#deposits" class="role-link" data-i18n="depLink">How it works →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVERY AD TYPE, EXPLAINED (8 CARDS + SPOTLIGHT) ================= -->
+    <section class="section" id="formats">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="formatsTitle">Every ad type, explained</h2>
+          <p data-i18n="formatsSub">Pick the format that fits your goal — from classic display banners to full-screen interstitials and opt-in rewarded video. Each has its own guide.</p>
+        </div>
+
+        <div class="formats-grid">
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge">468×60 · 728×90</span>
+              <h3 data-i18n="fmt1Title">Banner Ads</h3>
+              <p data-i18n="fmt1Desc">Classic in-page display units — 468×60 and 728×90 leaderboard — that earn on every verified view.</p>
+            </div>
+            <a href="docs.html#sec-1" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge">300×250</span>
+              <h3 data-i18n="fmt2Title">Medium Rectangle Ads</h3>
+              <p data-i18n="fmt2Desc">The 300×250 medium rectangle — the highest-CTR display size, placed inline or in content.</p>
+            </div>
+            <a href="docs.html#sec-1" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge">300×600</span>
+              <h3 data-i18n="fmt3Title">Skyscraper Ads</h3>
+              <p data-i18n="fmt3Desc">The tall 300×600 unit that runs in sidebars and follows the reader down the page.</p>
+            </div>
+            <a href="docs.html#sec-1" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge" data-i18n="fmt4Badge">In-Feed</span>
+              <h3 data-i18n="fmt4Title">Native Ads</h3>
+              <p data-i18n="fmt4Desc">In-feed units styled to match your site, so promotion reads as content, not an interruption.</p>
+            </div>
+            <a href="docs.html#sec-1" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge">VAST / MP4</span>
+              <h3 data-i18n="fmt5Title">Video Ads</h3>
+              <p data-i18n="fmt5Desc">In-page and in-player video (VAST or MP4) with an 80% in-view threshold before a view counts.</p>
+            </div>
+            <a href="docs.html#sec-2" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge" data-i18n="fmt6Badge">Full-Screen</span>
+              <h3 data-i18n="fmt6Title">Interstitial Ads</h3>
+              <p data-i18n="fmt6Desc">Full-screen image or video the visitor watches through before closing — billed at premium rates.</p>
+            </div>
+            <a href="docs.html#sec-2" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge" data-i18n="fmt7Badge">Background Tab</span>
+              <h3 data-i18n="fmt7Title">Popunder Ads</h3>
+              <p data-i18n="fmt7Desc">Ad opens in a new window behind the current tab — invisible to the visitor until they leave the page.</p>
+            </div>
+            <a href="docs.html#sec-2" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+
+          <div class="format-card">
+            <div class="format-card-top">
+              <span class="format-badge" data-i18n="fmt8Badge">Server-Verified</span>
+              <h3 data-i18n="fmt8Title">Rewarded Ads</h3>
+              <p data-i18n="fmt8Desc">Opt-in video the user watches to earn an in-app reward, verified server-side before it pays out.</p>
+            </div>
+            <a href="docs.html#sec-3" class="read-more-btn" data-i18n="readMore">Read more →</a>
+          </div>
+        </div>
+
+        <!-- Spotlight Interstitial & Rewarded Box -->
+        <div class="spotlight-box">
+          <span class="spotlight-tag" data-i18n="spotTag">You can also do this: Interstitial &amp; Rewarded ads 🎬</span>
+          <h3 data-i18n="spotTitle">Full-screen rewarded &amp; interstitial experiences</h3>
+          <p data-i18n="spotDesc">
+            Full-screen ads — a video or image the user must watch completely (30–60 seconds) before closing, ending with your “Download this app” or website link. Perfect for app promos, drama streaming platforms, and web games: publisher sites can reward viewers (coins, episode unlocks) after our server verifies the watch — and everyone earns premium USD rates.
+          </p>
+          <div class="spotlight-meta">
+            <div data-i18n-html="spotMeta1">Advertisers pay <strong>$0.60</strong> per 1000 fully-watched views · Publishers earn <strong>$0.30</strong> per 1000 complete views</div>
+            <div data-i18n-html="spotMeta2">One snippet with <code>NatAds.showInterstitial()</code></div>
+          </div>
+          <div class="spotlight-actions">
+            <a href="docs.html#sec-2" class="btn btn-ghost" data-i18n="spotBtn1">Read the docs</a>
+            <a href="signup.html" class="btn btn-primary" data-i18n="spotBtn2">Start now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE NAT ADS (6 CARDS) ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="whyTitle">Why choose NAT ADS?</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">↗</div>
+            <h3 data-i18n="why1Title">Maximize Revenue</h3>
+            <p data-i18n="why1Desc">Advanced algorithms get you the best USD rates for your African and global ad inventory with real-time optimization.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">🛡</div>
+            <h3 data-i18n="why2Title">Fraud Protection</h3>
+            <p data-i18n="why2Desc">An 80% view threshold and bot detection ensure only genuine impressions are counted.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3 data-i18n="why3Title">Lightning Fast</h3>
+            <p data-i18n="why3Desc">Our lightweight, edge-cached ad loader never slows down mobile data connections.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">🌍</div>
+            <h3 data-i18n="why4Title">African &amp; Global Geo-Targeting</h3>
+            <p data-i18n="why4Desc">Target Nigeria, Ghana, Kenya, South Africa, the US, UK, and 160+ countries with precision.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">📊</div>
+            <h3 data-i18n="why5Title">Detailed Analytics</h3>
+            <p data-i18n="why5Desc">Real-time dashboard with impressions, clicks, CTR, and USD earnings converted automatically.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">🎬</div>
+            <h3 data-i18n="why6Title">Rewarded &amp; Interstitial</h3>
+            <p data-i18n="why6Desc">Full-screen video or image ads with mandatory watch time — premium rates, plus a verified reward callback for apps and content platforms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW WE WORK (4 STEPS) ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="howTitle">How we work</h2>
+          <p data-i18n="howSub">From sign-up to payout — a proven process built for speed.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step1Title">Create your account</h3>
+            <p data-i18n="step1Desc">Sign up free as a publisher, an advertiser — or both. Verify your website in a couple of minutes.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step2Title">Fund with NaterPay</h3>
+            <p data-i18n="step2Desc">Deposit in USD via Nigerian Bank Transfer (NGN), Paystack, Mobile Money, USDT, or international cards — auto-credited instantly.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step3Title">Launch &amp; optimize</h3>
+            <p data-i18n="step3Desc">Publish ads or place them on your sites. Watch real-time stats and fine-tune for the best return.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3 data-i18n="step4Title">Get paid</h3>
+            <p data-i18n="step4Desc">Withdraw your USD earnings directly to any Nigerian Bank Account (NGN), Mobile Money wallet, or USDT/BTC — zero hidden fees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NATERPAY DEPOSIT HIGHLIGHT ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="gateway-grid">
+          <div class="gateway-copy">
+            <div class="gateway-eyebrow" data-i18n="gwEyebrow">NaterPay Global &amp; African Gateway</div>
+            <h2 data-i18n="gwTitle">Fund &amp; cash out in seconds</h2>
+            <p data-i18n-html="gwDesc">
+              All campaigns run on transparent <strong>USD ($)</strong> pricing, while NaterPay connects seamlessly to <strong>Nigerian &amp; African payment rails</strong> alongside global crypto and cards. Deposit or withdraw via <strong>Instant Nigerian Bank Transfer (NIP)</strong>, <strong>Paystack</strong>, <strong>MTN MoMo &amp; M-Pesa</strong>, <strong>USDT / USDC / Bitcoin</strong>, or <strong>Visa &amp; Mastercard</strong>.
+            </p>
+            <div class="payment-rails">
+              <span class="rail-badge" data-i18n="rail1">NGN Instant Bank</span>
+              <span class="rail-badge">Paystack &amp; USSD</span>
+              <span class="rail-badge">MTN MoMo / M-Pesa</span>
+              <span class="rail-badge">USDT / USDC / BTC</span>
+              <span class="rail-badge" data-i18n="rail5">Global Cards</span>
+            </div>
+            <a href="https://naterpay-yrf7.onrender.com" target="_blank" rel="noopener" class="role-link" data-i18n="gwLink">See how NaterPay works →</a>
+          </div>
+
+          <div class="tx-card">
+            <div class="tx-header">
+              <span class="tx-title" data-i18n="txTitle">NaterPay instant settlement</span>
+              <span class="tx-confirmed" data-i18n="txConfirmed">✓ Confirmed</span>
+            </div>
+
+            <div class="tx-amount-box">
+              <div class="tx-amount-label" data-i18n="txLabel">Campaign budget (General USD)</div>
+              <div class="tx-amount-val">$100.00</div>
+              <div class="tx-amount-sub" data-i18n="txSub">≈ ₦158,500 NGN · Auto-credited via NaterPay</div>
+            </div>
+
+            <div class="tx-wallet-bar mono">
+              <span>NGN NIP / USDT-TRC20</span>
+              <span style="color: var(--brand-gold); font-weight: 700;" data-i18n="txInstant">Instant Credit</span>
+            </div>
+
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <div class="mini-stat-val">99.9%</div>
+                <div class="mini-stat-lbl" data-i18n="txStat1">Gateway uptime</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val">&lt; 30 sec</div>
+                <div class="mini-stat-lbl" data-i18n="txStat2">NGN / Crypto</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val">2%</div>
+                <div class="mini-stat-lbl" data-i18n="txStat3">Flat fee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRAFFIC & OPERATOR BANNERS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="traffic-banner">
+          <div class="traffic-eyebrow" data-i18n="trEyebrow">Built in Nigeria • Serving Africa &amp; the World</div>
+          <h2 data-i18n="trTitle">🚀 Delivering 1000+ real-time visitors daily</h2>
+          <p data-i18n="trDesc">
+            Our platform delivers over 1,000 real, verified visitors every day to publishers across Africa, Europe, North America and beyond — Nigeria, Ghana, Kenya, South Africa, the United States, United Kingdom, Germany and more. Every visit is geo-verified and counted in real time for accurate metrics and reliable USD earnings.
+          </p>
+          <a href="traffic.html#traffic" class="role-link" data-i18n="trLink">View traffic by country →</a>
+
+          <div class="keyword-strip">
+            Ad network, Nigerian ad network, African advertising platform, publisher monetization, advertiser platform, USD CPM advertising, display ads, banner ads, skyscraper ads, rectangle ads, native ads, rewarded interstitial ads, Nigerian bank transfer payouts, Mobile Money ad payments, USDT crypto ads, NaterPay, Nater Grace Code.
+          </div>
+        </div>
+
+        <div class="operator-banner">
+          <div class="operator-info">
+            <div class="brand" style="justify-content:center; text-align:center;">
+              <div class="brand-emblem" style="width: 36px; height: 36px;">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+                  <path d="M16 2.5L27.5 9V23L16 29.5L4.5 23V9L16 2.5Z" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+                  <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="brand-text" style="align-items:center;">
+                <span class="brand-name" style="font-size: 1.05rem;">NAT <span>ADS</span></span>
+                <span class="brand-sub" data-i18n="brandSub">by Nater Grace Code</span>
+              </div>
+            </div>
+            <p data-i18n-html="opDesc">
+              NAT ADS is proudly engineered and operated in Nigeria by <strong>Nater Grace Code</strong> — building scalable digital platforms, monetization infrastructure, and web applications for Africa and the world.
+            </p>
+          </div>
+          <a href="about.html" class="btn btn-ghost" data-i18n="opBtn">Learn more about Nater Grace Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CONVERSION CTA ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="final-cta">
+          <h2 data-i18n="ctaTitle">Ready to start earning?</h2>
+          <p data-i18n="ctaDesc">Sign up in minutes, fund instantly in NGN, Mobile Money, Crypto or USD via NaterPay, and monetize your website today.</p>
+          <a href="signup.html" class="btn btn-primary btn-lg" data-i18n="ctaBtn">Create free account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand" style="justify-content:center; text-align:center;">
+            <div class="brand-emblem">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2.5L27.5 9V23L16 29.5L4.5 23V9L16 2.5Z" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+                <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="11" cy="11" r="2.2" fill="#009E60"/>
+                <circle cx="21" cy="21" r="2.2" fill="#F59E0B"/>
+              </svg>
+            </div>
+            <div class="brand-text" style="align-items:center;">
+              <span class="brand-name">NAT <span>ADS</span></span>
+              <span class="brand-sub" data-i18n="brandSub">by Nater Grace Code</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc" data-i18n="footerDesc">
+            The self-serve ad network by Nater Grace Code. Monetize your website in USD or reach global &amp; African audiences, powered by NaterPay.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ftProdHead">Product</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="ftAbout">About Us</a></li>
+            <li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+            <li><a href="docs.html" data-i18n="ftDocs">Integration Docs</a></li>
+            <li><a href="login.html" data-i18n="navLogin">Login</a></li>
+            <li><a href="signup.html" data-i18n="navSignup">Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ftLegalHead">Legal</h4>
+          <ul>
+            <li><a href="about.html#privacy" data-i18n="ftPrivacy">Privacy Policy</a></li>
+            <li><a href="about.html#terms" data-i18n="ftTerms">Terms of Service</a></li>
+            <li><a href="about.html#cookies" data-i18n="ftCookies">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ftContactHead">Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@natergracecode.com">hello@natergracecode.com</a></li>
+            <li><a href="about.html">natergracecode.com</a></li>
+            <li><a href="https://naterpay-yrf7.onrender.com" target="_blank" rel="noopener">NaterPay</a></li>
+            <li data-i18n="ftRegion">Nigeria • Africa • Worldwide</li>
+            <li>LEARN • SOLVE • GROW</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="ftRights">© 2026 NAT ADS. All rights reserved.</span>
+        <div class="footer-langs">
+          <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')">English</button>
+          <button type="button" data-lang="FR" onclick="setLanguage('FR')">Français</button>
+          <button type="button" data-lang="YO" onclick="setLanguage('YO')">Yorùbá</button>
+          <button type="button" data-lang="IG" onclick="setLanguage('IG')">Igbo</button>
+          <button type="button" data-lang="HA" onclick="setLanguage('HA')">Hausa</button>
+        </div>
+        <span data-i18n="ftEngineered">Engineered in Nigeria • A service by Nater Grace Code</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

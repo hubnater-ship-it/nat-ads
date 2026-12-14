@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>Dashboard — NAT ADS by Nater Grace Code</title>
+  <meta name="description" content="NAT ADS Self-Serve Ad Network Dashboard — Monetize your website or run global & African ad campaigns powered by NaterPay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ================= AUTHENTICATION SESSION GATE ================= -->
+  <div class="auth-gate-overlay" id="authGateOverlay" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+    <div class="auth-gate-card">
+      <div class="brand-emblem" style="margin:0 auto 14px;">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2.5L27.5 9V23L16 29.5L4.5 23V9L16 2.5Z" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+          <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="authGateTitle" style="font-size:1.55rem; margin-bottom:8px;" data-i18n="gateTitle">Authentication Required</h2>
+      <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:20px;" data-i18n="gateDesc">
+        You must sign in with a verified NAT ADS account session to access the publisher and advertiser dashboard.
+      </p>
+      <a href="login.html" class="btn btn-primary" style="width:100%; margin-bottom:10px;" data-i18n="gateLoginBtn">Go to Sign In</a>
+      <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" onclick="enablePreviewSession()" data-i18n="gatePreviewBtn">Continue in UI Preview Mode</button>
+    </div>
+  </div>
+
+  <!-- ================= PINNED TOP HEADER ================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="switchView('overview')">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5L27.5 9V23L16 29.5L4.5 23V9L16 2.5Z" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+            <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="11" cy="11" r="2.2" fill="#009E60"/>
+            <circle cx="21" cy="21" r="2.2" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NAT <span>ADS</span></span>
+          <span class="brand-sub" data-i18n="brandSub">by Nater Grace Code</span>
+        </div>
+      </div>
+
+      <!-- Desktop Top Tabs -->
+      <nav class="desktop-tabs" aria-label="Dashboard navigation">
+        <button type="button" class="top-tab active" data-nav="overview" onclick="switchView('overview')" data-i18n="navDashboard">Dashboard</button>
+        <button type="button" class="top-tab" data-nav="websites" onclick="switchView('websites')" data-i18n="navWebsites">Websites</button>
+        <button type="button" class="top-tab" data-nav="create-ad" onclick="switchView('create-ad')" data-i18n="navCreateAd">+ Create Ad</button>
+        <button type="button" class="top-tab" data-nav="campaigns" onclick="switchView('campaigns')" data-i18n="navCampaigns">Campaigns</button>
+        <button type="button" class="top-tab" data-nav="settings" onclick="switchView('settings')" data-i18n="navSettings">Settings</button>
+      </nav>
+
+      <!-- Top Right Utilities: Globe Translator | Gold Wallet Icon | Logout -->
+      <div class="header-utils">
+        <div class="lang-wrapper">
+          <button type="button" class="lang-pill-btn" onclick="toggleLangDropdown()" aria-label="Translate dashboard">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="activeLangLabel">EN</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')"><span>English (EN)</span></button>
+            <button type="button" data-lang="FR" onclick="setLanguage('FR')"><span>Français (FR)</span></button>
+            <button type="button" data-lang="YO" onclick="setLanguage('YO')"><span>Yorùbá (YO)</span></button>
+            <button type="button" data-lang="IG" onclick="setLanguage('IG')"><span>Igbo (IG)</span></button>
+            <button type="button" data-lang="HA" onclick="setLanguage('HA')"><span>Hausa (HA)</span></button>
+          </div>
+        </div>
+
+        <button type="button" class="wallet-fast-btn" onclick="switchView('deposit')" title="Deposit Funds" aria-label="Deposit Funds">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="util-icon-btn" onclick="logoutSession()" title="Sign Out" aria-label="Sign Out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= INTERNAL SCROLLABLE WORKSPACE ================= -->
+  <main class="internal-scroll-viewport" id="mainScrollViewport">
+    <div class="container">
+
+      <!-- 1. DASHBOARD OVERVIEW VIEW -->
+      <div class="view-pane active" id="view-overview">
+        <div class="page-head">
+          <h1 data-i18n-html="dashTitle">Dash<span class="accent">board</span></h1>
+          <p class="page-sub" data-i18n="dashWelcome">Welcome back! Here's your verified account overview.</p>
+        </div>
+
+        <div class="backend-notice" data-i18n="backendSyncNotice">
+          Connected to NAT ADS client shell — awaiting live backend API sync for balances, analytics, and NaterPay webhooks.
+        </div>
+
+        <section class="balance-hero" aria-label="Account Balance">
+          <div class="balance-label" data-i18n="balLabel">Account Balance</div>
+          <div class="balance-amount" id="heroBalanceVal">$0.00</div>
+          <div class="balance-btn-row">
+            <button type="button" class="btn btn-bal-deposit" onclick="switchView('deposit')" data-i18n="btnDeposit">Deposit</button>
+            <button type="button" class="btn btn-bal-withdraw" onclick="switchView('withdraw')" data-i18n="btnWithdraw">Withdraw</button>
+          </div>
+        </section>
+
+        <div class="sec-heading">
+          <span style="color:#34d399; font-weight:900;">$</span>
+          <span data-i18n="pubStatsTitle">Publisher Stats</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(245,158,11,0.14); color:#fbbf24;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="stat-label" data-i18n="stTotalViews">Total Views</span>
+            </div>
+            <div class="stat-value" id="statTotalViews">0</div>
+            <div class="stat-sub" data-i18n="subAllTraffic">All verified traffic</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(56,189,248,0.14); color:#38bdf8;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="stat-label" data-i18n="stUniqueViews">Unique Views</span>
+            </div>
+            <div class="stat-value" id="statUniqueViews">0</div>
+            <div class="stat-sub" data-i18n="subPaid">Paid</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(16,185,129,0.14); color:#34d399;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              </div>
+              <span class="stat-label" data-i18n="stPaidClicks">Paid Clicks</span>
+            </div>
+            <div class="stat-value" id="statPaidClicks">0</div>
+            <div class="stat-sub" data-i18n="subOfTotal">of 0 total</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(245,158,11,0.14); color:#fbbf24;">
+                <span style="font-weight:800;">$</span>
+              </div>
+              <span class="stat-label" data-i18n="stEarnings">Earnings</span>
+            </div>
+            <div class="stat-value" id="statPubEarnings">$0.00</div>
+            <div class="stat-sub" data-i18n="subAllTime">All time</div>
+          </div>
+        </div>
+
+        <div class="sec-heading">
+          <span style="color:#fbbf24;">⚡</span>
+          <span data-i18n="advStatsTitle">Advertiser Stats</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(129,140,248,0.14); color:#818cf8;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+              </div>
+              <span class="stat-label" data-i18n="stImpressions">Impressions</span>
+            </div>
+            <div class="stat-value" id="statAdvImpressions">0</div>
+            <div class="stat-sub" data-i18n="subAllTime">All time</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(56,189,248,0.14); color:#38bdf8;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              </div>
+              <span class="stat-label" data-i18n="stAdClicks">Ad Clicks</span>
+            </div>
+            <div class="stat-value" id="statAdvClicks">0</div>
+            <div class="stat-sub" data-i18n="subAllTime">All time</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(245,158,11,0.14); color:#fbbf24;">
+                <span style="font-weight:800;">$</span>
+              </div>
+              <span class="stat-label" data-i18n="stTotalSpent">Total Spent</span>
+            </div>
+            <div class="stat-value" id="statAdvSpent">$0.00</div>
+            <div class="stat-sub" data-i18n="subAllTime">All time</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon-box" style="background:rgba(16,185,129,0.14); color:#34d399;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <span class="stat-label" data-i18n="stActiveAds">Active Ads</span>
+            </div>
+            <div class="stat-value" id="overviewActiveAds">0</div>
+            <div class="stat-sub" data-i18n="subRunning">Running</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="chartEarningsTitle">Weekly Earnings</h3>
+              <span class="chart-tooltip-pill" id="earningsHoverPill">$0.00</span>
+            </div>
+            <svg viewBox="0 0 460 185" role="img" aria-label="Weekly earnings chart">
+              <g stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3">
+                <line x1="42" y1="20" x2="442" y2="20"/>
+                <line x1="42" y1="52" x2="442" y2="52"/>
+                <line x1="42" y1="84" x2="442" y2="84"/>
+                <line x1="42" y1="116" x2="442" y2="116"/>
+              </g>
+              <line x1="42" y1="148" x2="442" y2="148" stroke="#f59e0b" stroke-width="2.5"/>
+              <g fill="#94a3b8" font-size="11" font-family="JetBrains Mono" text-anchor="end">
+                <text x="32" y="24">4</text>
+                <text x="32" y="56">3</text>
+                <text x="32" y="88">2</text>
+                <text x="32" y="120">1</text>
+                <text x="32" y="152">0</text>
+              </g>
+              <g fill="#94a3b8" font-size="11" font-family="Outfit" text-anchor="middle">
+                <text x="72" y="170">Mon</text>
+                <text x="132" y="170">Tue</text>
+                <text x="192" y="170">Wed</text>
+                <text x="252" y="170">Thu</text>
+                <text x="312" y="170">Fri</text>
+                <text x="372" y="170">Sat</text>
+                <text x="426" y="170">Sun</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="chartViewsTitle">Weekly Views</h3>
+              <span class="chart-tooltip-pill" id="viewsHoverPill">0</span>
+            </div>
+            <svg viewBox="0 0 460 185" role="img" aria-label="Weekly views chart">
+              <g stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3">
+                <line x1="48" y1="20" x2="442" y2="20"/>
+                <line x1="48" y1="52" x2="442" y2="52"/>
+                <line x1="48" y1="84" x2="442" y2="84"/>
+                <line x1="48" y1="116" x2="442" y2="116"/>
+              </g>
+              <line x1="48" y1="148" x2="442" y2="148" stroke="#818cf8" stroke-width="2.5"/>
+              <g fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono" text-anchor="end">
+                <text x="38" y="24">1</text>
+                <text x="38" y="56">0.75</text>
+                <text x="38" y="88">0.5</text>
+                <text x="38" y="120">0.25</text>
+                <text x="38" y="152">0</text>
+              </g>
+              <g fill="#94a3b8" font-size="11" font-family="Outfit" text-anchor="middle">
+                <text x="76" y="170">Mon</text>
+                <text x="134" y="170">Tue</text>
+                <text x="192" y="170">Wed</text>
+                <text x="250" y="170">Thu</text>
+                <text x="308" y="170">Fri</text>
+                <text x="366" y="170">Sat</text>
+                <text x="422" y="170">Sun</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- YOUR WEBSITES SECTION (WITH + ADD & MANAGE LINK) -->
+        <section class="panel-card" aria-label="Your Websites">
+          <div class="websites-bar-head">
+            <div class="websites-bar-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <h2 style="font-family:'Outfit',sans-serif; font-size:1.18rem; font-weight:800; width:auto;" data-i18n="yourWebsitesTitle">Your Websites</h2>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('add-website')" data-i18n="btnAddShort">+ Add</button>
+          </div>
+          <div id="overviewSitesContainer" style="width:100%;"></div>
+        </section>
+      </div>
+
+      <!-- 2. CREATE AD VIEW -->
+      <div class="view-pane" id="view-create-ad">
+        <button type="button" class="back-dash-btn" onclick="switchView('overview')" data-i18n="backDash">← Back to Dashboard</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="createAdTitle">Create <span class="accent">Ad</span></h1>
+          <p class="page-sub" data-i18n="createAdSub">Design your advertisement with full customization</p>
+        </div>
+
+        <form id="createAdForm" onsubmit="submitCreateAd(event)" novalidate>
+          <!-- CAMPAIGN FOLDER -->
+          <div class="panel-card">
+            <div class="form-section-title" data-i18n="secAddCampaign">Add to Campaign (Optional)</div>
+            <div class="field-group" style="margin-bottom:10px;">
+              <select id="campaignSelect">
+                <option value="" data-i18n="optNoCampaign">No Campaign (Standalone Ad)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openModal('newCampaignModal')" data-i18n="btnNewCampaign">+ New Campaign Folder</button>
+          </div>
+
+          <!-- AD TYPE SELECTOR -->
+          <div class="panel-card">
+            <div class="form-section-title" data-i18n="secAdType">Ad Type</div>
+            <div class="ad-type-grid" id="adTypeGrid">
+              <button type="button" class="type-card active" data-type="Banner" data-sizes="728×90,468×60" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typeBanner">Banner</div>
+                <div class="type-card-dim">728×90 · 468×60</div>
+              </button>
+              <button type="button" class="type-card" data-type="Anchor" data-sizes="728×90,320×50" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typeAnchor">Anchor</div>
+                <div class="type-card-dim">728×90 · 320×50</div>
+              </button>
+              <button type="button" class="type-card" data-type="Skyscraper" data-sizes="160×600,300×600" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typeSkyscraper">Skyscraper</div>
+                <div class="type-card-dim">160×600 · 300×600</div>
+              </button>
+              <button type="button" class="type-card" data-type="Rectangle" data-sizes="300×250,336×280" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typeRectangle">Rectangle</div>
+                <div class="type-card-dim">300×250 · 336×280</div>
+              </button>
+              <button type="button" class="type-card" data-type="Native" data-sizes="300×250" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typeNative">Native</div>
+                <div class="type-card-dim">300×250</div>
+              </button>
+              <button type="button" class="type-card" data-type="Interstitial" data-sizes="1080×1920" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typeInterstitial">Interstitial</div>
+                <div class="type-card-dim">1080×1920</div>
+              </button>
+              <button type="button" class="type-card" data-type="Popunder" data-sizes="480×320" onclick="selectAdType(this)">
+                <div class="type-card-name" data-i18n="typePopunder">Popunder</div>
+                <div class="type-card-dim">480×320</div>
+              </button>
+            </div>
+
+            <!-- SIZE SELECTOR (Shown for Banner, Anchor, Skyscraper, Rectangle, Native) -->
+            <div class="field-group" id="adSizeWrapper" style="margin-bottom:0;">
+              <label data-i18n="lblSize">Size:</label>
+              <div class="chip-wrap" id="adSizePills" style="margin-bottom:0;">
+                <button type="button" class="chip-btn active" onclick="selectSizePill(this)">728×90</button>
+                <button type="button" class="chip-btn" onclick="selectSizePill(this)">468×60</button>
+              </div>
+            </div>
+
+            <!-- ANCHOR CALLOUT BOX -->
+            <div id="anchorCalloutBox" class="format-info-callout" style="display:none; margin-top:14px;">
+              An anchor bar is pinned to the top (or bottom) edge of the page and stays there while the visitor reads, so it is the most-seen in-page format we sell. It always carries a close button: a visitor who closes it will not be shown another bar on that site during that visit.
+            </div>
+          </div>
+
+          <!-- CREATIVE DETAILS -->
+          <div class="panel-card">
+            <div class="form-section-title" data-i18n="secCreative">Creative Details</div>
+
+            <div class="field-group">
+              <label for="adTitle" data-i18n="lblTitle">Title</label>
+              <input type="text" id="adTitle" data-i18n-placeholder="phAdTitle" placeholder="Enter your advertisement headline" oninput="updateLivePreview()" required />
+            </div>
+
+            <div class="field-group">
+              <label for="adDesc" data-i18n="lblDesc">Description</label>
+              <textarea id="adDesc" rows="2" data-i18n-placeholder="phAdDesc" placeholder="Enter short ad copy" oninput="updateLivePreview()"></textarea>
+            </div>
+
+            <!-- STANDARD IMAGE UPLOAD -->
+            <div class="field-group" id="standardImageGroup">
+              <label for="adImageFile" data-i18n="lblImageUpload">Image Upload</label>
+              <input type="file" id="adImageFile" accept="image/*" style="padding:9px; border:1px dashed rgba(245,158,11,0.4); color:var(--text-secondary);" />
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="adTargetUrl" data-i18n="lblTargetUrl">Target URL</label>
+              <input type="url" id="adTargetUrl" placeholder="https://example.com" oninput="updateLivePreview()" required />
+            </div>
+
+            <!-- POPUNDER CALLOUT BOX -->
+            <div id="popunderCalloutBox" class="format-info-callout" style="display:none; margin-top:14px;">
+              Popunder ads display as a full-page overlay showing the website in an iframe with a direct close button (no countdown). Just provide the target URL.
+            </div>
+
+            <!-- INTERSTITIAL EXCLUSIVE SETTINGS -->
+            <div id="interstitialFieldsBlock" style="display:none; width:100%; margin-top:16px;">
+              <div class="interstitial-callout">
+                <div style="font-weight:800; color:#f8fafc; font-size:0.95rem; margin-bottom:6px;">
+                  Interstitial — full-screen ad shown on publisher sites while users read, play or wait
+                </div>
+                <div style="font-size:0.84rem; color:#fde68a; line-height:1.5;">
+                  💎 <strong>Premium format:</strong> $0.60 per 1000 fully-watched views ($0.0006 per view) — standard ads cost $0.40 per 1000 views. You are only charged when the user watches the full duration.
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="interstitialMediaFile">Upload Creative — image OR video</label>
+                <input type="file" id="interstitialMediaFile" accept="video/mp4,video/webm,image/*" style="padding:9px; border:1px dashed rgba(245,158,11,0.45); color:var(--text-secondary);" />
+                <div class="helper-text">MP4 / WebM video up to 50MB, or an image that is shown full-screen for the countdown</div>
+              </div>
+
+              <div class="field-group">
+                <label for="interstitialVideoUrl">…or paste a Video URL (optional)</label>
+                <input type="url" id="interstitialVideoUrl" placeholder="https://example.com/ad-video.mp4" />
+              </div>
+
+              <div class="field-group">
+                <label for="interstitialWatchTime">Required watch time (seconds, 10–60)</label>
+                <input type="number" id="interstitialWatchTime" min="10" max="60" value="15" oninput="updateLivePreview()" />
+                <div class="helper-text">
+                  Users must watch this long before the ad can be closed — publisher sites can unlock their own reward (coins, content) after this verified watch
+                </div>
+              </div>
+
+              <!-- END CARD SUB-PANEL -->
+              <div class="end-card-box">
+                <div style="font-family:'Outfit',sans-serif; font-weight:800; font-size:0.96rem; color:#34d399; margin-bottom:4px;">
+                  End card — shown after the video
+                </div>
+                <p class="helper-text" style="margin-bottom:14px;">
+                  When the video finishes, viewers see your icon, name and a button (like the App Store / Google interstitials). Add an app/website icon so it looks professional.
+                </p>
+
+                <div class="field-group">
+                  <label for="interstitialAppIcon">App / website icon (square PNG or JPG)</label>
+                  <input type="file" id="interstitialAppIcon" accept="image/png,image/jpeg" style="padding:9px; border:1px dashed rgba(16,185,129,0.4); color:var(--text-secondary);" />
+                  <div class="helper-text">Optional — up to 500KB. If skipped, we fall back to the first frame or your favicon.</div>
+                </div>
+
+                <div class="field-group" style="margin-bottom:0;">
+                  <label>Button style (call-to-action)</label>
+                  <div class="chip-wrap" id="ctaPresetChips">
+                    <button type="button" class="chip-btn active" data-cta="auto" onclick="selectCtaPreset(this)">Auto — use my “Button Text” below</button>
+                    <button type="button" class="chip-btn" data-cta="Play the game" onclick="selectCtaPreset(this)">▶ Play the game</button>
+                    <button type="button" class="chip-btn" data-cta="Download the app" onclick="selectCtaPreset(this)">⬇ Download the app</button>
+                    <button type="button" class="chip-btn" data-cta="Visit the website" onclick="selectCtaPreset(this)">🌐 Visit the website</button>
+                    <button type="button" class="chip-btn" data-cta="Learn More" onclick="selectCtaPreset(this)">Learn More</button>
+                  </div>
+                  <div class="helper-text" id="ctaPresetHelp">Uses your custom “Button Text” (defaults to “Learn More”).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AD CATEGORIES -->
+          <div class="panel-card">
+            <div class="form-section-title" data-i18n="secCategories">Ad Categories</div>
+            <div class="chip-wrap" id="categoryChips">
+              <button type="button" class="chip-btn active" data-cat="All" onclick="toggleCategory(this)" data-i18n="catAll">All</button>
+              <button type="button" class="chip-btn" data-cat="Technology" onclick="toggleCategory(this)" data-i18n="catTech">Technology</button>
+              <button type="button" class="chip-btn" data-cat="Business" onclick="toggleCategory(this)" data-i18n="catBusiness">Business</button>
+              <button type="button" class="chip-btn" data-cat="Health" onclick="toggleCategory(this)" data-i18n="catHealth">Health</button>
+              <button type="button" class="chip-btn" data-cat="Finance" onclick="toggleCategory(this)" data-i18n="catFinance">Finance</button>
+              <button type="button" class="chip-btn" data-cat="Education" onclick="toggleCategory(this)" data-i18n="catEducation">Education</button>
+              <button type="button" class="chip-btn" data-cat="Entertainment" onclick="toggleCategory(this)" data-i18n="catEntertainment">Entertainment</button>
+              <button type="button" class="chip-btn" data-cat="Shopping" onclick="toggleCategory(this)" data-i18n="catShopping">Shopping</button>
+              <button type="button" class="chip-btn" data-cat="Travel" onclick="toggleCategory(this)" data-i18n="catTravel">Travel</button>
+            </div>
+            <div class="helper-text" data-i18n="helpCategories">Leave on "All" to target every category</div>
+          </div>
+
+          <!-- COUNTRIES -->
+          <div class="panel-card">
+            <div class="form-section-title" data-i18n="secCountries">Countries</div>
+            <div class="chip-wrap">
+              <button type="button" class="chip-btn active" id="worldwideBtn" onclick="selectWorldwide()" data-i18n="btnWorldwide">🌍 Worldwide</button>
+            </div>
+            <div class="country-scroll-box" id="countryChipBox"></div>
+            <div class="helper-text" id="countryStatusText" data-i18n="helpCountries">Showing worldwide — select countries to narrow your audience</div>
+          </div>
+
+          <!-- BUDGET SETTINGS -->
+          <div class="panel-card">
+            <div class="form-section-title" data-i18n="secBudget">Budget Settings</div>
+
+            <div class="field-group">
+              <label for="dailyBudgetInput" data-i18n="lblDailyBudget">Daily Budget ($)</label>
+              <input type="number" id="dailyBudgetInput" step="0.01" min="0.01" placeholder="10.00" oninput="recalculateReach()" />
+            </div>
+
+            <div class="field-group">
+              <label for="totalBudgetInput" data-i18n="lblTotalBudget">Total Budget ($)</label>
+              <input type="number" id="totalBudgetInput" step="0.01" min="0.01" placeholder="100.00" oninput="recalculateReach()" />
+              <div class="helper-text" data-i18n="helpDailyBudget">Cent amounts are fine - you can set $0.50 per day. Minimum $0.01.</div>
+            </div>
+
+            <div class="field-group">
+              <label for="cpmBidInput" data-i18n="lblCpmBid">CPM Bid ($ per 1,000 views)</label>
+              <input type="number" id="cpmBidInput" step="0.01" min="0.40" placeholder="0.40" oninput="recalculateReach()" />
+              <div class="helper-text" id="cpmBidHelpText" style="color:#fbbf24; margin-top:4px;">
+                Set your bid above the $0.40 minimum for this format. A higher bid wins a larger share of the live auction, so your ad is shown more often (up to $20).
+              </div>
+            </div>
+
+            <div class="warning-banner" id="budgetBalanceWarning">
+              <span data-i18n="warnExceedBal">Budget cannot exceed your verified account balance</span> (<span id="warnBalSpan">$0.00</span>).
+              <button type="button" onclick="switchView('deposit')" style="background:none; border:none; color:#fbbf24; font-weight:700; text-decoration:underline; cursor:pointer;" data-i18n="btnTopUpFirst">Deposit via NaterPay</button>
+            </div>
+
+            <div class="reach-box">
+              <div style="font-family:'Outfit',sans-serif; font-weight:800; font-size:0.95rem; color:#f8fafc;">
+                Estimated Reach <span style="font-weight:500; font-size:0.8rem; color:#94a3b8;">from your live stats</span>
+              </div>
+              <div class="reach-grid">
+                <div>
+                  <div class="reach-item-label" data-i18n="lblEstDailyViews">Est. Daily Views</div>
+                  <div class="reach-item-val" id="estDailyViews">—</div>
+                </div>
+                <div>
+                  <div class="reach-item-label" data-i18n="lblEstTotalViews">Est. Total Views</div>
+                  <div class="reach-item-val" id="estTotalViews">—</div>
+                </div>
+                <div>
+                  <div class="reach-item-label" data-i18n="lblDuration">Duration</div>
+                  <div class="reach-item-val" id="estDuration">—</div>
+                </div>
+                <div>
+                  <div class="reach-item-label" data-i18n="lblDailySpend">Daily Spend</div>
+                  <div class="reach-item-val" id="estDailySpend">$0.00</div>
+                </div>
+              </div>
+              <div class="helper-text" id="reachTelemetryNote">
+                No live stats yet — estimates use the standard rate ($0.40 CPM). They become precise once your ads collect views.
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOMIZE APPEARANCE (Interstitial & Popunder only) -->
+          <div class="panel-card" id="customizeAppearanceCard" style="display:none;">
+            <div class="form-section-title">Customize Appearance</div>
+            <div class="appearance-color-grid">
+              <div class="color-picker-item">
+                <label for="adBtnColor">Button Color</label>
+                <input type="color" id="adBtnColor" value="#f59e0b" oninput="updateLivePreview()" />
+              </div>
+              <div class="color-picker-item">
+                <label for="adBgColor">Background Color</label>
+                <input type="color" id="adBgColor" value="#0b111e" oninput="updateLivePreview()" />
+              </div>
+              <div class="color-picker-item">
+                <label for="adTextColor">Text Color</label>
+                <input type="color" id="adTextColor" value="#f8fafc" oninput="updateLivePreview()" />
+              </div>
+            </div>
+            <div class="field-group" style="margin-bottom:0; margin-top:12px;">
+              <label for="adButtonText">Button Text</label>
+              <input type="text" id="adButtonText" value="Learn More" placeholder="Learn More" oninput="updateLivePreview()" />
+            </div>
+          </div>
+
+          <!-- AD PREVIEW & SUBMIT -->
+          <div class="panel-card">
+            <div id="adPreviewBox" style="display:none; width:100%; border:1px solid var(--border-gold); border-radius:14px; padding:18px; margin-bottom:16px;">
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-gold); margin-bottom:8px;">
+                <span data-i18n="lblPreviewHeader">Ad Preview</span> (<span id="prevFormat">Banner · 728×90</span>)
+              </div>
+              <div id="prevWatchBadge" style="display:none; font-size:0.74rem; color:#34d399; margin-bottom:6px; font-weight:700;">
+                ⏱ Required Watch: <span id="prevWatchSecs">15</span>s · End Card Ready
+              </div>
+              <div style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.08rem;" id="prevTitle">—</div>
+              <div style="font-size:0.86rem; opacity:0.85; margin:6px 0 12px;" id="prevDesc">—</div>
+              <button type="button" id="prevCtaBtn" class="btn btn-sm" style="display:none; margin-bottom:8px;">Learn More</button>
+              <div class="mono" style="font-size:0.74rem; opacity:0.75;" id="prevUrl">—</div>
+            </div>
+
+            <div class="chip-wrap" style="margin-bottom:0;">
+              <button type="submit" class="btn btn-primary" data-i18n="btnSubmitCreateAd">Create Ad</button>
+              <button type="button" class="btn btn-ghost" id="togglePreviewBtn" onclick="toggleAdPreview()" data-i18n="btnShowPreview">Show Preview</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- 3. WEBSITES VIEW -->
+      <div class="view-pane" id="view-websites">
+        <button type="button" class="back-dash-btn" onclick="switchView('overview')" data-i18n="backDash">← Back to Dashboard</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="websitesPageTitle">Your <span class="accent">Websites</span></h1>
+          <p class="page-sub" data-i18n="websitesPageSub">Manage your verified websites and ad placements</p>
+          <div style="width:100%; max-width:520px; margin-top:6px;">
+            <button type="button" class="btn btn-primary" style="width:100%; min-height:46px;" onclick="switchView('add-website')" data-i18n="btnAddSite">+ Add Website</button>
+          </div>
+        </div>
+
+        <div id="fullSitesContainer" style="width:100%; max-width:780px;"></div>
+      </div>
+
+      <!-- 3B. ADD WEBSITE VIEW (DEDICATED FULL PAGE) -->
+      <div class="view-pane" id="view-add-website">
+        <button type="button" class="back-dash-btn" onclick="switchView('websites')" data-i18n="backWebsites">← Back to Websites</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="addWebsitePageTitle">Add <span class="accent">Website</span></h1>
+          <p class="page-sub" data-i18n="addWebsitePageSub">Submit your domain and choose your category &amp; ad density settings</p>
+        </div>
+
+        <form id="addWebsiteForm" class="panel-card" style="max-width:640px;" onsubmit="submitAddWebsite(event)" novalidate>
+          <div class="field-group">
+            <label for="siteNameInput" data-i18n="lblSiteName">Website Name</label>
+            <input type="text" id="siteNameInput" data-i18n-placeholder="phSiteName" placeholder="e.g. AFRISTORY" required />
+          </div>
+
+          <div class="field-group">
+            <label for="siteUrlInput" data-i18n="lblSiteUrl">Website URL</label>
+            <input type="url" id="siteUrlInput" placeholder="https://example.com" required />
+          </div>
+
+          <div class="field-group">
+            <label for="siteCategorySelect" data-i18n="lblSiteCategory">Website Category</label>
+            <select id="siteCategorySelect">
+              <option value="General" selected>General</option>
+              <option value="Technology">Technology</option>
+              <option value="Business">Business</option>
+              <option value="Health">Health</option>
+              <option value="Finance">Finance</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Travel">Travel</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="siteDensitySelect" data-i18n="lblAdDensity">Ad Density</label>
+            <select id="siteDensitySelect">
+              <option value="low">Low - Fewer ads, better UX</option>
+              <option value="medium" selected>Medium - Balanced approach</option>
+              <option value="high">High - Maximum revenue</option>
+            </select>
+          </div>
+
+          <div class="switch-row" style="margin:6px 0 18px;">
+            <div style="font-weight:700; font-size:0.92rem;" data-i18n="lblAutomaticAds">Automatic Ads</div>
+            <div class="helper-text" data-i18n="helpAutomaticAds">Let AI automatically place ads in optimal positions</div>
+            <input type="checkbox" id="siteAutoAdsCheck" class="switch-input" checked />
+          </div>
+
+          <div style="width:100%; max-width:520px;">
+            <button type="submit" class="btn btn-primary" style="width:100%; min-height:48px;" data-i18n="btnSubmitAddSite">Add Website</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 4. CAMPAIGNS / YOUR ADS VIEW -->
+      <div class="view-pane" id="view-campaigns">
+        <button type="button" class="back-dash-btn" onclick="switchView('overview')" data-i18n="backDash">← Back to Dashboard</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="yourAdsTitle">Your <span class="accent">Ads</span></h1>
+          <p class="page-sub" data-i18n="yourAdsSub">Manage and monitor your advertising campaigns</p>
+          <button type="button" class="btn btn-primary" onclick="switchView('create-ad')" data-i18n="btnSubmitCreateAd">Create Ad</button>
+        </div>
+
+        <div id="yourAdsContainer" style="width:100%; max-width:780px;"></div>
+      </div>
+
+      <!-- 5. SETTINGS VIEW -->
+      <div class="view-pane" id="view-settings">
+        <button type="button" class="back-dash-btn" onclick="switchView('overview')" data-i18n="backDash">← Back to Dashboard</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="settingsTitle"><span class="accent">Settings</span></h1>
+          <p class="page-sub" data-i18n="settingsSub">Manage your account settings and preferences</p>
+        </div>
+
+        <div class="panel-card">
+          <div style="font-weight:700; color:var(--text-secondary); margin-bottom:4px;" data-i18n="lblCurrentBal">Current Balance</div>
+          <div class="mono" style="font-size:1.45rem; font-weight:800; color:var(--brand-gold-light);" id="settingsBalVal">$0.00</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><h3 data-i18n="secProfile">Profile Settings</h3></div>
+          <div class="field-group">
+            <label for="profName" data-i18n="lblName">Name</label>
+            <input type="text" id="profName" data-i18n-placeholder="phProfName" placeholder="Loaded from authenticated profile" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="profEmail" data-i18n="lblEmail">Email</label>
+            <input type="email" id="profEmail" data-i18n-placeholder="phProfEmail" placeholder="Loaded from authenticated profile" />
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><h3 data-i18n="secNotif">Notification Settings</h3></div>
+          <div class="switch-row">
+            <div style="font-weight:700; font-size:0.94rem;" data-i18n="lblEmailNotif">Email Notifications</div>
+            <div class="helper-text" data-i18n="helpEmailNotif">Receive email updates about your ads and earnings</div>
+            <input type="checkbox" id="emailNotifCheck" class="switch-input" checked />
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><h3 data-i18n="secSecurity">Security</h3></div>
+          <div class="field-group">
+            <label for="secNewPw" data-i18n="lblNewPw">New Password</label>
+            <input type="password" id="secNewPw" placeholder="••••••••" />
+            <div class="helper-text" data-i18n="helpNewPw">At least 8 characters. Use a password you do not use anywhere else.</div>
+          </div>
+          <div class="field-group">
+            <label for="secConfirmPw" data-i18n="lblConfirmPw">Confirm New Password</label>
+            <input type="password" id="secConfirmPw" placeholder="••••••••" />
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="updateSecurityPassword()" style="margin-bottom:16px;" data-i18n="btnSetPw">Set Password</button>
+
+          <div class="settings-divider-block">
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;" data-i18n="lblEnable2FA">Enable Two-Factor Authentication</div>
+            <p class="helper-text" style="margin-bottom:12px;" data-i18n="helpEnable2FA">
+              Protect your account with a code from an authenticator app. The app and this feature are free.
+            </p>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="initiateTwoFactorSetup()" data-i18n="btnSetup2FA">Set up authenticator app</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3 data-i18n="secApiKeys">API Keys</h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="requestCreateApiKey()" data-i18n="btnCreateApiKey">Create API key</button>
+          </div>
+          <p class="helper-text" style="margin-bottom:14px;" data-i18n="helpApiKeys">
+            Secret keys for the Reward API (/api/v1) — create server-verified ad rewards from your backend. Keys are issued exclusively by your backend server and shown once.
+          </p>
+          <div id="apiKeysList" style="width:100%;"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head"><h3 data-i18n="secLangRegion">Language &amp; Region</h3></div>
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="settingsLangSelect" data-i18n="lblLanguage">Language</label>
+            <select id="settingsLangSelect" onchange="setLanguage(this.value)">
+              <option value="EN">English</option>
+              <option value="FR">Français</option>
+              <option value="YO">Yorùbá</option>
+              <option value="IG">Igbo</option>
+              <option value="HA">Hausa</option>
+            </select>
+            <div class="helper-text" data-i18n="helpLanguage">Changes the language of the whole dashboard immediately.</div>
+          </div>
+          <div style="width:100%; max-width:520px;">
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveAllSettings()" data-i18n="btnSaveSettings">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. DEPOSIT FUNDS VIEW -->
+      <div class="view-pane" id="view-deposit">
+        <button type="button" class="back-dash-btn" onclick="switchView('overview')" data-i18n="backDash">← Back to Dashboard</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="depositTitle">Deposit <span class="accent">funds</span></h1>
+          <p class="page-sub" data-i18n="depositSub">
+            Add funds to your NAT ADS balance to run campaigns. Payments are processed securely by NaterPay and credited only after verified server confirmation.
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" onclick="selectDepositPreset(25, this)">$25</button>
+            <button type="button" class="preset-btn active" onclick="selectDepositPreset(50, this)">$50</button>
+            <button type="button" class="preset-btn" onclick="selectDepositPreset(100, this)">$100</button>
+            <button type="button" class="preset-btn" onclick="selectDepositPreset(250, this)">$250</button>
+            <button type="button" class="preset-btn" onclick="selectDepositPreset(500, this)">$500</button>
+            <button type="button" class="preset-btn" onclick="selectDepositPreset(1000, this)">$1000</button>
+          </div>
+
+          <div class="field-group">
+            <label for="depositCustomInput" data-i18n="lblCustomAmount">Custom amount (USD)</label>
+            <input type="number" id="depositCustomInput" min="5" max="10000" step="1" value="50" oninput="syncDepositButton()" />
+            <div class="helper-text" data-i18n="helpMinMaxDeposit">Min $5 · Max $10,000 USD</div>
+          </div>
+
+          <div style="width:100%; max-width:520px;">
+            <button type="button" class="btn btn-primary" id="payNaterPayBtn" style="width:100%; min-height:48px;" onclick="initiateNaterPayDeposit()">
+              Pay $50.00 USD with NaterPay
+            </button>
+          </div>
+
+          <p class="helper-text" style="margin-top:12px;" data-i18n="helpNaterPayCheckout">
+            Initiates a verified NaterPay checkout session via backend API. Balance updates automatically only after webhook confirmation.
+          </p>
+        </div>
+      </div>
+
+      <!-- 7. WITHDRAW EARNINGS VIEW -->
+      <div class="view-pane" id="view-withdraw">
+        <button type="button" class="back-dash-btn" onclick="switchView('overview')" data-i18n="backDash">← Back to Dashboard</button>
+
+        <div class="page-head">
+          <h1 data-i18n-html="withdrawTitle">Withdraw <span class="accent">earnings</span></h1>
+          <p class="page-sub" data-i18n="withdrawSub">Cash out your verified publisher earnings via NaterPay, Bank Transfer, or Crypto.</p>
+        </div>
+
+        <div class="panel-card">
+          <div style="width:100%; max-width:520px; background:var(--bg-code); padding:14px 16px; border-radius:12px; border:1px solid var(--border-subtle); margin-bottom:16px;">
+            <div style="color:var(--text-secondary); font-weight:600; font-size:0.84rem;" data-i18n="lblAvailBal">Available verified balance</div>
+            <div class="mono" style="font-size:1.35rem; font-weight:800; color:#34d399; margin-top:2px;" id="withdrawAvailVal">$0.00 USD</div>
+          </div>
+
+          <div class="chip-wrap" style="margin-bottom:16px;">
+            <button type="button" class="chip-btn active" onclick="selectWithdrawMethod('naterpay', this)" data-i18n="methNaterPay">NaterPay</button>
+            <button type="button" class="chip-btn" onclick="selectWithdrawMethod('bank', this)" data-i18n="methBank">Bank Transfer</button>
+            <button type="button" class="chip-btn" onclick="selectWithdrawMethod('crypto', this)" data-i18n="methCrypto">Crypto (USDT/BTC)</button>
+          </div>
+
+          <div class="field-group">
+            <label for="withdrawAmtInput" data-i18n="lblWithdrawAmt">Amount (USD)</label>
+            <input type="number" id="withdrawAmtInput" min="10" step="0.01" placeholder="10.00" />
+          </div>
+
+          <div class="field-group">
+            <label for="withdrawDestInput" id="withdrawDestLabel" data-i18n="lblDestNaterPay">NaterPay Account Email / ID</label>
+            <input type="text" id="withdrawDestInput" data-i18n-placeholder="phDestNaterPay" placeholder="Enter your verified NaterPay email or ID" />
+          </div>
+
+          <div style="width:100%; max-width:520px;">
+            <button type="button" class="btn btn-primary" style="width:100%; min-height:48px;" onclick="submitWithdrawal()" data-i18n="btnRequestWithdraw">Request withdrawal</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= PINNED BOTTOM SHELL ================= -->
+  <div class="pinned-bottom-shell">
+    <nav class="bottom-nav" aria-label="Mobile dashboard navigation">
+      <button type="button" class="bottom-nav-item active" data-nav="overview" onclick="switchView('overview')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span data-i18n="navDashboard">Dashboard</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="websites" onclick="switchView('websites')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="navWebsites">Websites</span>
+      </button>
+
+      <button type="button" class="bottom-nav-center" data-nav="create-ad" onclick="switchView('create-ad')" aria-label="Create Ad">
+        <div class="center-plus-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <span data-i18n="navAds">Ads</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="campaigns" onclick="switchView('campaigns')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span data-i18n="navCampaigns">Campaigns</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-nav="settings" onclick="switchView('settings')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="navSettings">Settings</span>
+      </button>
+    </nav>
+
+    <footer class="persistent-footer-bar">
+      <span data-i18n="ftRights">© 2026 NAT ADS. All rights reserved.</span>
+      <span>•</span>
+      <span data-i18n="ftEngineered">A service by Nater Grace Code • Powered by NaterPay</span>
+    </footer>
+  </div>
+
+  <!-- ================= CAMPAIGN MODAL ================= -->
+  <div class="modal-backdrop" id="newCampaignModal">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 data-i18n="modalNewCampTitle">New Campaign Folder</h3>
+        <button type="button" onclick="closeModal('newCampaignModal')" style="background:none;border:none;color:var(--text-secondary);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="field-group">
+        <label for="newCampName" data-i18n="lblCampName">Campaign Name</label>
+        <input type="text" id="newCampName" data-i18n-placeholder="phCampName" placeholder="Enter campaign name" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="addCampaignFolder()" data-i18n="btnCreateCamp">Create Campaign</button>
+    </div>
+  </div>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
