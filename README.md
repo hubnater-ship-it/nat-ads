@@ -11,9 +11,12 @@ NAT ADS is a simplified, offline-first publisher and advertiser frontend built b
 - Banner, rectangle, skyscraper, native, interstitial, popunder, and rewarded ad formats
 - Four-step publishing process and transparent rates table
 - Publisher dashboard, website analytics, settings, and code snippet preview
-- Login and signup preview flows
+- Login and signup preview flows, including preview-mode navigation into the dashboard
+- Locally persisted website preview cards, settings, verification status, and deletion
+- Website analytics timeframe buttons for 7D, 14D, 30D, and 90D
 - Live traffic, API reference, documentation, about, and FAQ pages
-- Offline handling that displays **“Awaiting backend implementation”** when backend actions are unavailable
+- Shared `js/offline.js` feedback, storage helpers, navigation toggle, and clipboard support
+- Backend-only actions display **“Awaiting backend implementation”**
 - Mobile, tablet, and desktop layouts with no horizontal page overflow
 
 ## Project structure
@@ -43,15 +46,13 @@ nat-ads/
 │   └── traffic.css
 ├── js/
 │   ├── index.js
-│   ├── about.js
 │   ├── api.js
 │   ├── dashboard.js
 │   ├── docs.js
-│   ├── faq.js
 │   ├── login.js
 │   ├── manage-website.js
-│   ├── signup.js
-│   └── traffic.js
+│   ├── offline.js
+│   └── signup.js
 └── README.md
 ```
 
@@ -65,7 +66,7 @@ npx serve .
 
 Then open `http://localhost:3000`.
 
-All account, deposit, API, analytics, and settings actions are UI-only until the backend is implemented. Dashboard preview mode is available from `login.html`.
+Sign-in, signup, campaign creation, deposits, API checks, and server-side website updates wait for backend implementation. The dashboard can add websites and persist preview settings locally; open a website with **Manage & stats** to see its preview analytics, switch timeframes, copy its publisher snippet, mark it verified in preview, or remove it from preview.
 
 ## Backend routes shown in the frontend
 

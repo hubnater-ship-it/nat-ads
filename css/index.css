@@ -1,11 +1,9 @@
 :root {
   --bg: #070b14;
   --surface: #101727;
-  --card: #151d30;
   --text: #f8fafc;
   --muted: #a4afbf;
   --gold: #f59e0b;
-  --green: #009e60;
   --border: #26324a;
   --container: 1120px;
 }
@@ -50,6 +48,7 @@ h1 span { color: var(--gold); }
 .stats-four { grid-template-columns: repeat(4, 1fr); }
 .stats article, .card, .highlight, .callout { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
 .stats article { padding: 18px 10px; }
+.wide { width: 100%; }
 .stats strong, .stats span { display: block; }
 .stats strong { color: var(--gold); font-size: 24px; }
 .stats span { color: var(--muted); }
@@ -71,7 +70,19 @@ h1 span { color: var(--gold); }
 table { width: 100%; min-width: 620px; border-collapse: collapse; background: var(--surface); }
 th, td { padding: 14px; border-bottom: 1px solid var(--border); }
 th { color: var(--gold); }
-.single-container { max-width: var(--container); margin-inline: auto; }
+.muted, .status-label { color: var(--muted); }
+.button-danger { border-color: #ef4444; color: #fecaca; }
+.action-row, .timeframes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.timeframes { margin: 0 auto 12px; }
+.timeframe { min-width: 52px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); padding: 8px 12px; cursor: pointer; }
+.timeframe.active { border-color: var(--gold); color: var(--gold); }
+.website-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.website-form { display: grid; gap: 10px; max-width: 700px; margin-inline: auto; }
+.website-form label, form label { font-weight: 700; }
+.website-form input, form input, form select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #080d17; color: var(--text); }
+.website-card { text-align: center; }
+.chart { display: block; width: 100%; max-height: 240px; margin-inline: auto; }
+[hidden] { display: none !important; }
 footer { margin-top: 32px; padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); }
 .toast { position: fixed; left: 50%; bottom: 20px; z-index: 50; transform: translate(-50%, 30px); min-width: 260px; max-width: calc(100% - 32px); padding: 12px 18px; border: 1px solid var(--gold); border-radius: 10px; background: var(--surface); opacity: 0; pointer-events: none; transition: .2s; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }

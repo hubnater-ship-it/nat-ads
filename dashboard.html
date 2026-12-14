@@ -1,19 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard — NAT ADS</title><link rel="stylesheet" href="css/dashboard.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — NAT ADS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
 <body>
-  <header class="navbar"><div class="nav-inner container"><a class="brand" href="index.html"><span class="brand-mark">N</span><span><strong>NAT ADS</strong><small>by Nater Grace Code</small></span></a><nav class="nav-links"><a href="dashboard.html" class="active">Dashboard</a><a href="manage-website.html">Manage Website</a><a href="docs.html">Docs</a></nav><div class="nav-actions"><button class="button button-secondary" id="logoutButton" type="button">Logout</button></div><button class="menu-toggle" id="menuToggle" aria-expanded="false">☰</button></div><nav class="mobile-menu" id="mobileMenu"><a href="index.html">Home</a><a href="manage-website.html">Manage Website</a><a href="docs.html">Docs</a></nav></header>
-  <main class="dashboard page container">
+  <header class="navbar">
+    <div class="nav-inner container">
+      <a class="brand" href="index.html"><span class="brand-mark">N</span><span><strong>NAT ADS</strong><small>by Nater Grace Code</small></span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="dashboard.html" class="active">Dashboard</a><a href="#websites">Websites</a><a href="docs.html">Docs</a></nav>
+      <div class="nav-actions"><button class="button button-secondary" id="logoutButton" type="button">Logout</button></div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="#websites">Websites</a><a href="docs.html">Docs</a><button class="button button-secondary" id="mobileLogoutButton" type="button">Logout</button></nav>
+  </header>
+
+  <main class="page container">
     <header class="page-heading"><p class="eyebrow">Publisher workspace</p><h1>Dashboard</h1></header>
-    <nav class="tabs" aria-label="Dashboard sections"><button class="tab active" type="button" data-tab="overview">Overview</button><button class="tab" type="button" data-tab="websites">Websites</button><button class="tab" type="button" data-tab="campaigns">Campaigns</button><button class="tab" type="button" data-tab="deposit">Deposit</button></nav>
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" type="button" data-tab="overview">Overview</button>
+      <button class="tab" type="button" data-tab="websites">Websites</button>
+      <button class="tab" type="button" data-tab="campaigns">Campaigns</button>
+      <button class="tab" type="button" data-tab="deposit">Deposit</button>
+    </nav>
     <section class="tab-panel active" id="overview">
-      <div class="stats"><article><strong>$128.40</strong><span>Revenue</span></article><article><strong>42.6K</strong><span>Views</span></article><article><strong>1.1K</strong><span>Clicks</span></article><article><strong>2.58%</strong><span>CTR</span></article></div>
+      <div class="stats">
+        <article><strong>$128.40</strong><span>Revenue</span></article>
+        <article><strong>42.6K</strong><span>Views</span></article>
+        <article><strong>1.1K</strong><span>Clicks</span></article>
+        <article><strong>2.58%</strong><span>CTR</span></article>
+      </div>
       <div class="card wide"><h2>Performance chart</h2><svg class="chart" viewBox="0 0 600 180" role="img" aria-label="Example revenue chart"><polyline fill="none" stroke="#f59e0b" stroke-width="4" points="20,145 90,130 160,138 230,92 300,108 370,65 440,78 510,38 580,48"></polyline></svg></div>
     </section>
-    <section class="tab-panel" id="websites"><div class="card-grid"><article class="card"><h2>example.com</h2><p>Verified • Banner and native ads</p><a class="button button-secondary" href="manage-website.html">Manage</a></article></div></section>
-    <section class="tab-panel" id="campaigns"><div class="card wide"><h2>Campaigns</h2><p>No live campaigns. Create one when the backend is available.</p><button class="button button-primary action-button" type="button">Create campaign</button></div></section>
-    <section class="tab-panel" id="deposit"><form class="card wide" id="depositForm"><h2>NaterPay deposit</h2><label>Amount (USD)<input type="number" min="10" value="10"></label><label>Payment method<select><option>Nigerian Bank Transfer</option><option>Mobile Money</option><option>USDT / USDC</option><option>Visa / Mastercard</option></select></label><button class="button button-primary" type="submit">Continue</button></form></section>
+    <section class="tab-panel" id="websites">
+      <form class="card website-form" id="websiteForm">
+        <h2>Add a website</h2>
+        <label for="websiteDomain">Website domain</label>
+        <input id="websiteDomain" name="domain" type="text" placeholder="example.com" required pattern="[-A-Za-z0-9.]+\.[A-Za-z]{2,}" title="Enter a domain such as example.com">
+        <button class="button button-primary" type="submit">Add website</button>
+      </form>
+      <div class="website-list" id="websiteList" aria-live="polite"></div>
+    </section>
+    <section class="tab-panel" id="campaigns">
+      <div class="card wide"><h2>Campaigns</h2><p>No live campaigns. Campaign creation needs the backend.</p><button class="button button-primary" type="button" data-offline-action>Create campaign</button></div>
+    </section>
+    <section class="tab-panel" id="deposit">
+      <form class="card wide" id="depositForm">
+        <h2>NaterPay deposit</h2>
+        <label for="depositAmount">Amount (USD)</label><input id="depositAmount" type="number" min="10" value="10" required>
+        <label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>Nigerian Bank Transfer</option><option>Mobile Money</option><option>USDT / USDC</option><option>Visa / Mastercard</option></select>
+        <button class="button button-primary" type="submit">Continue</button>
+      </form>
+    </section>
   </main>
-  <div class="toast" id="toast" role="status"></div><script src="js/dashboard.js"></script>
+  <footer><div class="container"><strong>NAT ADS by Nater Grace Code</strong><p>Powered by NaterPay • © 2026 NAT ADS. All rights reserved.</p></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/offline.js"></script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>
