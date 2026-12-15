@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>Manage Website — NAT ADS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/manage-website.css" />
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="dashboard.html" class="brand" aria-label="NAT ADS Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5L27.5 9V23L16 29.5L4.5 23V9L16 2.5Z" stroke="#F59E0B" stroke-width="2" fill="rgba(0,158,96,0.16)"/>
+            <path d="M11 21V11L21 21V11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">NAT <span>ADS</span></span>
+      </a>
+
+      <nav class="desktop-tabs" aria-label="Dashboard navigation">
+        <a href="dashboard.html" class="top-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="navDashboard">Dashboard</span>
+        </a>
+        <a href="dashboard.html#websites" class="top-tab active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="navWebsites">Websites</span>
+        </a>
+        <a href="dashboard.html#create-ad" class="top-tab top-tab-stacked">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="stacked-tab-label" data-i18n-html="navCreateAdStacked">Create<br>Ad</span>
+        </a>
+        <a href="dashboard.html#campaigns" class="top-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span data-i18n="navCampaigns">Campaigns</span>
+        </a>
+        <a href="dashboard.html#settings" class="top-tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="navSettings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="header-utils">
+        <div class="lang-wrapper">
+          <button type="button" class="lang-pill-btn" onclick="toggleLangDropdown()" aria-label="Change language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="activeLangLabel">EN</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button type="button" data-lang="EN" class="active" onclick="setLanguage('EN')">
+              <span>English</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" data-lang="DE" onclick="setLanguage('DE')">
+              <span>Deutsch</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" data-lang="FR" onclick="setLanguage('FR')">
+              <span>Français</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" data-lang="NL" onclick="setLanguage('NL')">
+              <span>Nederlands</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" data-lang="YO" onclick="setLanguage('YO')">
+              <span>Yorùbá</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" data-lang="IG" onclick="setLanguage('IG')">
+              <span>Igbo</span>
+              <span class="lang-check">✓</span>
+            </button>
+            <button type="button" data-lang="HA" onclick="setLanguage('HA')">
+              <span>Hausa</span>
+              <span class="lang-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="dashboard.html#deposit" class="wallet-fast-btn" title="Deposit" aria-label="Deposit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+          </svg>
+          <span class="header-btn-label" data-i18n="btnDeposit">Deposit</span>
+        </a>
+
+        <button type="button" class="logout-header-btn" onclick="logoutSession()" title="Logout" aria-label="Logout">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="header-btn-label" data-i18n="btnLogout">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="internal-scroll-viewport" id="mainScrollViewport">
+    <div class="container">
+
+      <!-- SITE HEADER & LIVE STATUS BOX -->
+      <div class="page-head">
+        <a href="dashboard.html#websites" class="back-dash-btn" data-i18n="backWebsites">← Back to Websites</a>
+
+        <div class="title-verified-row">
+          <div>
+            <h1 id="manageSiteTitle">YOUR WEBSITE</h1>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="site-hero-url" id="manageSiteUrl">https://example.com</a>
+          </div>
+          <span class="badge-verified" id="siteVerifiedBadge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/></svg>
+            <span id="siteVerifiedText">Verified</span>
+          </span>
+        </div>
+
+        <div class="live-status-card">
+          <div class="live-main-row">
+            <div class="live-metrics-wrap">
+              <span class="badge-live" id="siteLiveBadge"><span class="live-dot"></span> Live</span>
+              <span class="live-stat-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span id="metaLastPaidView">last paid view —</span>
+              </span>
+              <span class="live-stat-line">
+                <span class="live-dollar">$</span>
+                <span id="metaEarnedToday">$0.00000 earned today</span>
+              </span>
+              <span class="live-stat-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span id="metaRequestsHour">0 ad requests in the last hour</span>
+              </span>
+            </div>
+
+            <div class="live-checked-row">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span id="metaCheckedAgo">checked 0s ago</span>
+            </div>
+          </div>
+
+          <div class="live-divider"></div>
+          <div class="funded-ads-text" id="fundedAdsText">0 funded ads can serve your site right now</div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS SECTION -->
+      <section class="analytics-section" aria-label="Analytics">
+        <div class="analytics-header-row">
+          <div class="section-icon-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="17" x2="8" y2="11"/><line x1="12" y1="17" x2="12" y2="7"/><line x1="16" y1="17" x2="16" y2="13"/>
+            </svg>
+            <h2 data-i18n="secAnalytics">Analytics</h2>
+          </div>
+
+          <div class="timeframe-controls">
+            <div class="timeframe-bar" role="group" aria-label="Analytics timeframe">
+              <button type="button" class="tf-btn active" data-days="7" onclick="selectTimeframe(7, this)">7D</button>
+              <button type="button" class="tf-btn" data-days="14" onclick="selectTimeframe(14, this)">14D</button>
+              <button type="button" class="tf-btn" data-days="30" onclick="selectTimeframe(30, this)">30D</button>
+              <button type="button" class="tf-btn" data-days="90" onclick="selectTimeframe(90, this)">90D</button>
+            </div>
+            <button type="button" class="refresh-square-btn" onclick="manualRefreshAnalytics()" title="Refresh analytics" aria-label="Refresh analytics">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="kpi-icon c-emerald">$</span>
+              <span class="stat-label" data-i18n="kpiRevenue">Revenue</span>
+            </div>
+            <div class="stat-value c-emerald" id="kpiRevenueVal">$0.0000</div>
+            <span class="stat-sub" data-i18n="subRevenue">earnings in range</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <svg class="kpi-icon c-orange" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="stat-label" data-i18n="kpiPaidViews">Paid Views</span>
+            </div>
+            <div class="stat-value c-orange" id="kpiPaidViewsVal">0</div>
+            <span class="stat-sub" data-i18n="subPaidViews">earned money</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <svg class="kpi-icon c-blue" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="stat-label" data-i18n="kpiTotalViews">Total Views</span>
+            </div>
+            <div class="stat-value c-blue" id="kpiTotalViewsVal">0</div>
+            <span class="stat-sub" data-i18n="subTotalViews">incl. spam/repeat</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <svg class="kpi-icon c-orange" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span class="stat-label" data-i18n="kpiPaidClicks">Paid Clicks</span>
+            </div>
+            <div class="stat-value c-orange" id="kpiPaidClicksVal">0</div>
+            <span class="stat-sub" id="kpiPaidClicksSub">0 total clicks</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <svg class="kpi-icon c-purple" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <span class="stat-label" data-i18n="kpiCtr">CTR</span>
+            </div>
+            <div class="stat-value c-purple" id="kpiCtrVal">0%</div>
+            <span class="stat-sub" data-i18n="subCtr">paid / paid</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <svg class="kpi-icon c-yellow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span class="stat-label" data-i18n="kpiFillRate">Fill Rate</span>
+            </div>
+            <div class="stat-value c-yellow" id="kpiFillRateVal">0.0%</div>
+            <span class="stat-sub" data-i18n="subFillRate">paid / all views</span>
+          </div>
+        </div>
+
+        <!-- 4 FULL-WIDTH STACKED TREND CHARTS -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="chartViews">Views</h3>
+              <span class="chart-sub" data-i18n="subChartPaidVsTotal">Paid vs Total</span>
+            </div>
+            <div class="chart-svg-wrap" id="wrapChartViews">
+              <svg id="svgChartViews" viewBox="0 0 760 185" role="img" aria-label="Views chart"></svg>
+              <div class="chart-tooltip" id="tipChartViews"></div>
+            </div>
+            <div class="chart-legend-bottom">
+              <span class="c-blue"><i class="legend-line-dot blue"></i> Total views</span>
+              <span class="c-orange"><i class="legend-line-dot orange"></i> Paid views</span>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="chartClicks">Clicks</h3>
+              <span class="chart-sub" data-i18n="subChartPaidVsTotal">Paid vs Total</span>
+            </div>
+            <div class="chart-svg-wrap" id="wrapChartClicks">
+              <svg id="svgChartClicks" viewBox="0 0 760 185" role="img" aria-label="Clicks chart"></svg>
+              <div class="chart-tooltip" id="tipChartClicks"></div>
+            </div>
+            <div class="chart-legend-bottom">
+              <span class="c-purple"><i class="legend-square purple"></i> Total clicks</span>
+              <span class="c-emerald"><i class="legend-square emerald"></i> Paid clicks</span>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="chartEarnings">Earnings</h3>
+              <span class="chart-sub" data-i18n="subChartEarnings">Daily revenue</span>
+            </div>
+            <div class="chart-svg-wrap" id="wrapChartEarnings">
+              <svg id="svgChartEarnings" viewBox="0 0 760 185" role="img" aria-label="Earnings chart"></svg>
+              <div class="chart-tooltip" id="tipChartEarnings"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 data-i18n="chartCtr">CTR trend</h3>
+              <span class="chart-sub" data-i18n="subChartCtr">Paid clicks / paid views per day</span>
+            </div>
+            <div class="chart-svg-wrap" id="wrapChartCtr">
+              <svg id="svgChartCtr" viewBox="0 0 760 185" role="img" aria-label="CTR trend chart"></svg>
+              <div class="chart-tooltip" id="tipChartCtr"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP COUNTRIES -->
+      <section class="panel-card" aria-label="Top countries">
+        <div class="panel-top-row">
+          <div class="panel-icon-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <h2 class="section-title" data-i18n="secTopCountries">Top countries</h2>
+          </div>
+          <span class="muted-meta" id="topCountriesMeta">0 countries · 7d</span>
+        </div>
+        <div class="table-wrap" id="topCountriesContainer"></div>
+      </section>
+
+      <!-- DISPLAY RATE -->
+      <section class="display-rate-section" aria-label="Display Rate">
+        <div class="section-icon-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <div>
+            <h2 data-i18n="secDisplayRate">Display Rate</h2>
+            <p class="section-sub-tight" data-i18n="subDisplayRate">How often your ad code actually shows a viewable ad</p>
+          </div>
+        </div>
+
+        <!-- Gauge Card -->
+        <div class="panel-card">
+          <div class="panel-top-row">
+            <span class="gauge-label">Display Rate</span>
+            <span class="badge-low" id="displayStatusBadge">No data</span>
+          </div>
+          <div class="gauge-pct" id="displayRateBigPct">0.0%</div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="displayGaugeFill" style="width:0%;"></div>
+          </div>
+          <p class="gauge-foot" id="displayStatusNote">No ad requests recorded in this range yet</p>
+        </div>
+
+        <!-- 6 Breakdown Metrics Card -->
+        <div class="panel-card">
+          <div class="breakdown-title" data-i18n="subDisplayRate">How often your ad code actually shows a viewable ad</div>
+          <div class="display-metrics-grid">
+            <div class="dm-tile">
+              <div class="dm-val" id="dmRequests">0</div>
+              <div class="dm-lbl">Ad requests</div>
+            </div>
+            <div class="dm-tile">
+              <div class="dm-val c-blue" id="dmDelivered">0</div>
+              <div class="dm-lbl">Ads delivered</div>
+            </div>
+            <div class="dm-tile">
+              <div class="dm-val c-emerald" id="dmViewable">0</div>
+              <div class="dm-lbl">Viewable ads</div>
+            </div>
+            <div class="dm-tile">
+              <div class="dm-val c-yellow" id="dmNoAd">0</div>
+              <div class="dm-lbl">No ad to show</div>
+            </div>
+            <div class="dm-tile">
+              <div class="dm-val c-orange" id="dmErrors">0</div>
+              <div class="dm-lbl">Request errors</div>
+            </div>
+            <div class="dm-tile">
+              <div class="dm-val c-red" id="dmBlocked">0</div>
+              <div class="dm-lbl">Blocked (ad-blocker)</div>
+            </div>
+          </div>
+          <p class="seen-ratio-foot" id="deliveredSeenRatio">0.0% of delivered ads were seen</p>
+        </div>
+
+        <!-- Display Rate Dual-Axis Chart Card -->
+        <div class="panel-card">
+          <h3 class="chart-card-title" data-i18n="chartDisplayRate">Display rate</h3>
+          <div class="chart-svg-wrap" id="wrapChartDisplayRate">
+            <svg id="svgChartDisplayRate" viewBox="0 0 760 185" role="img" aria-label="Display rate chart"></svg>
+            <div class="chart-tooltip" id="tipChartDisplayRate"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO IMPROVE -->
+      <section class="panel-card" aria-label="How to improve">
+        <div class="panel-icon-title">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2">
+            <path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+          <h2 class="section-title" data-i18n="secHowToImprove">How to improve</h2>
+        </div>
+        <p class="section-sub" data-i18n="subHowToImprove">Based on your own numbers for this range</p>
+        <div class="improve-list" id="howToImproveContainer"></div>
+      </section>
+
+      <!-- LIFETIME TOTALS -->
+      <section class="panel-card" aria-label="Lifetime Totals">
+        <h2 class="section-title" data-i18n="secLifetime">Lifetime Totals</h2>
+        <p class="section-sub" data-i18n="subLifetime">All-time figures across every range</p>
+
+        <div class="lifetime-grid">
+          <div class="lifetime-item">
+            <svg class="lt-icon c-blue" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div>
+              <div class="lifetime-val" id="ltTotalViewsVal">0</div>
+              <div class="lifetime-lbl" data-i18n="ltTotalViews">Total Views</div>
+            </div>
+          </div>
+
+          <div class="lifetime-item">
+            <svg class="lt-icon c-cyan" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div>
+              <div class="lifetime-val" id="ltUniqueViewsVal">0</div>
+              <div class="lifetime-lbl"><span data-i18n="ltUniqueViews">Unique Views</span> · <span class="paid-tag">paid</span></div>
+            </div>
+          </div>
+
+          <div class="lifetime-item">
+            <svg class="lt-icon c-orange" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <div>
+              <div class="lifetime-val" id="ltTotalClicksVal">0</div>
+              <div class="lifetime-lbl" data-i18n="ltTotalClicks">Total Clicks</div>
+            </div>
+          </div>
+
+          <div class="lifetime-item">
+            <svg class="lt-icon c-orange" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <div>
+              <div class="lifetime-val" id="ltPaidClicksVal">0</div>
+              <div class="lifetime-lbl"><span data-i18n="ltPaidClicks">Paid Clicks</span> · <span class="paid-tag">paid</span></div>
+            </div>
+          </div>
+
+          <div class="lifetime-item">
+            <span class="lt-icon c-emerald lt-dollar">$</span>
+            <div>
+              <div class="lifetime-val" id="ltRevenueVal">$0.00</div>
+              <div class="lifetime-lbl" data-i18n="ltRevenue">Earnings</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="payout-note" data-i18n-html="lifetimeNote">
+          Earnings come only from <strong>unique views</strong> and <strong>valid clicks</strong> from real visitors. Repeat views, bot activity and proxy/VPN/datacenter traffic are shown in the totals but are automatically filtered out of payouts.
+        </p>
+      </section>
+
+      <!-- AD CODE -->
+      <section class="panel-card" aria-label="Ad Code">
+        <div class="panel-icon-title mb-14">
+          <span class="mono c-orange">&lt;&gt;</span>
+          <h2 class="section-title" data-i18n="secAdCode">Ad Code</h2>
+        </div>
+
+        <div class="code-copy-wrap">
+          <code id="universalScriptCode"></code>
+          <button type="button" class="copy-code-icon-btn" onclick="copyTextFromEl('universalScriptCode')" title="Copy Ad Code" aria-label="Copy Ad Code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+
+        <p class="field-hint" data-i18n="subAdCode">
+          Place this script in your website's &lt;head&gt; section. It will automatically find the best positions for ads.
+        </p>
+      </section>
+
+      <!-- INTERSTITIAL ADS & REWARD API -->
+      <section class="panel-card interstitial-panel" aria-label="Interstitial Ads and Reward API">
+        <div class="interstitial-copy">
+          <div class="panel-icon-title mb-12">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" aria-hidden="true">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+            <h2 class="section-title" data-i18n="secInterstitialApi">Interstitial Ads &amp; Reward API</h2>
+          </div>
+
+          <p class="interstitial-desc" data-i18n-html="interstitialDesc">
+            Premium full-screen ads: users watch the ad to the end and you earn <strong>$0.30 per 1000 complete views</strong>. Enable <span class="c-orange">interstitial</span> under “Allowed Ad Types” below, then follow the step-by-step setup guide in the docs — including the server-verified Reward API for games and apps.
+          </p>
+        </div>
+
+        <a href="dashboard.html#settings" class="btn btn-primary setup-guide-btn" data-i18n="btnSetupGuide">View setup guide →</a>
+      </section>
+
+      <!-- AD SETTINGS -->
+      <section class="panel-card" id="adSettingsSection" aria-label="Ad Settings">
+        <h2 class="section-title mb-14" data-i18n="secAdSettings">Ad Settings</h2>
+
+        <form id="manageSiteSettingsForm" class="settings-form" onsubmit="saveWebsiteAdSettings(event)" novalidate>
+
+          <div class="auto-ads-box">
+            <div>
+              <div class="auto-ads-title" data-i18n="lblAutomaticAds">Automatic Ads</div>
+              <div class="auto-ads-sub" data-i18n="helpAutomaticAds">Let AI automatically place ads in optimal positions</div>
+            </div>
+            <label class="toggle-switch" aria-label="Automatic Ads">
+              <input type="checkbox" id="editSiteAutoAdsCheck" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="editSiteDensitySelect" data-i18n="lblAdDensity">Ad Density</label>
+            <select id="editSiteDensitySelect">
+              <option value="low">Low - Fewer ads, better UX</option>
+              <option value="medium" selected>Medium - Balanced approach</option>
+              <option value="high">High - Maximum revenue</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label data-i18n="lblAllowedTypes">Allowed Ad Types</label>
+            <div class="ad-types-grid" id="allowedAdTypesGrid">
+              <button type="button" class="ad-type-btn" data-type="banner" data-i18n="typeBanner">Banner</button>
+              <button type="button" class="ad-type-btn" data-type="skyscraper" data-i18n="typeSkyscraper">Skyscraper</button>
+              <button type="button" class="ad-type-btn" data-type="rectangle" data-i18n="typeRectangle">Rectangle</button>
+              <button type="button" class="ad-type-btn active" data-type="native" data-i18n="typeNative">Native</button>
+              <button type="button" class="ad-type-btn" data-type="anchor" data-i18n="typeAnchor">Anchor</button>
+              <button type="button" class="ad-type-btn" data-type="popunder" data-i18n="typePopunder">Popunder</button>
+              <button type="button" class="ad-type-btn active" data-type="interstitial" data-i18n="typeInterstitial">Interstitial</button>
+            </div>
+            <p class="field-hint" data-i18n-html="allowedTypesHint">
+              <strong>interstitial</strong> = full-screen ads with a mandatory watch time — enable to earn premium CPV rates on complete views (see “Interstitial Ads &amp; Reward API” above, or the <a href="dashboard.html#settings" class="inline-doc-link">docs</a> for the full integration guide)
+            </p>
+          </div>
+
+          <button type="submit" class="btn btn-primary save-settings-btn" data-i18n="btnSaveAdSettings">Save Settings</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- PINNED MOBILE BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Mobile dashboard navigation">
+    <a href="dashboard.html" class="bottom-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-i18n="navDashboard">Dashboard</span>
+    </a>
+    <a href="dashboard.html#websites" class="bottom-nav-item active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span data-i18n="navWebsites">Websites</span>
+    </a>
+    <a href="dashboard.html#create-ad" class="bottom-nav-center" aria-label="Create Ad">
+      <div class="center-plus-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <span data-i18n="navAds">Ads</span>
+    </a>
+    <a href="dashboard.html#campaigns" class="bottom-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span data-i18n="navCampaigns">Campaigns</span>
+    </a>
+    <a href="dashboard.html#settings" class="bottom-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="navSettings">Settings</span>
+    </a>
+  </nav>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <script src="js/manage-website.js"></script>
+</body>
+</html>
